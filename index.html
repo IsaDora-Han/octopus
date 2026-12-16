@@ -3,111 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 사무실 본부 · Dora(한승미)</title>
-<meta name="description" content="한승미(Dora)의 AI 사무실 본부 — 2D 가상 오피스와 오늘의 일정·자동화 현황 대시보드">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<title>AI 사무실 본부 · Dora &amp; Partners</title>
+<meta name="description" content="한승미(Dora)의 AI 사무실 본부 — 부티크 로펌 톤의 2D 가상 오피스와 오늘의 일정·자동화 현황 대시보드">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F7F1E7;
-    --bg2:#FBF6EE;
-    --card:#FFFDF8;
-    --ink:#3B2E28;
-    --ink-soft:#5B4A40;
-    --muted:#8E7C6D;
-    --line:#EDE0CE;
-    --line-soft:#F3E9DC;
-    --terra:#D9764A;
-    --terra-soft:#FBEDE5;
-    --sage:#77996F;
-    --sage-soft:#EEF4EB;
-    --yellow:#E9B93A;
-    --blue:#5B8DEF;
-    --shadow:0 1px 2px rgba(90,66,44,.05),0 8px 24px -12px rgba(90,66,44,.22);
-    --shadow-lg:0 2px 6px rgba(90,66,44,.06),0 22px 48px -24px rgba(90,66,44,.35);
-    --radius:20px;
+    --navy-0:#070B14;
+    --navy-1:#0B1220;
+    --navy-2:#0F172A;
+    --card:#111A2C;
+    --line:rgba(201,169,110,.22);
+    --line-2:rgba(201,169,110,.12);
+    --brass:#C9A96E;
+    --brass-2:#E7CE9C;
+    --brass-3:#8E7440;
+    --ink:#EFE8DA;
+    --ink-2:#CFC7B8;
+    --muted:#8B93A6;
+    --muted-2:#6E7788;
+    --ok:#6FCF97;
+    --wait:#E3A75B;
+    --info:#7FA8E0;
+    --serif:"Cormorant Garamond","Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,serif;
+    --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Noto Sans KR",system-ui,sans-serif;
+    --r:16px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Noto Sans KR",system-ui,sans-serif;
+    font-family:var(--sans);
     color:var(--ink);
-    background:
-      radial-gradient(1200px 600px at 8% -10%, #FDF1E2 0%, rgba(253,241,226,0) 60%),
-      radial-gradient(900px 500px at 100% 0%, #EFF4EA 0%, rgba(239,244,234,0) 55%),
-      var(--bg);
-    -webkit-font-smoothing:antialiased;
     letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
     min-height:100vh;
+    background:
+      radial-gradient(1100px 640px at 8% -10%, rgba(201,169,110,.13), rgba(201,169,110,0) 62%),
+      radial-gradient(900px 560px at 100% 2%, rgba(46,86,150,.20), rgba(46,86,150,0) 58%),
+      linear-gradient(180deg,#0B1220 0%,#0A1020 46%,#070B14 100%);
+    background-attachment:fixed;
   }
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:radial-gradient(rgba(150,120,90,.055) 1px, transparent 1px);
-    background-size:22px 22px;
-    mask-image:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 70%);
-    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 70%);
+    background-image:radial-gradient(rgba(201,169,110,.075) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:radial-gradient(1000px 700px at 50% 0%, #000, transparent 78%);
+    -webkit-mask-image:radial-gradient(1000px 700px at 50% 0%, #000, transparent 78%);
+    opacity:.55;
   }
-  .wrap{position:relative;z-index:1;max-width:1460px;margin:0 auto;padding:26px 22px 40px}
+  .wrap{position:relative;z-index:1;max-width:1460px;margin:0 auto;padding:24px 22px 44px}
 
-  /* ---------- 상단 헤더 ---------- */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand-mark{
-    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;
-    background:linear-gradient(160deg,#FFF6E7,#FBE6CE);
-    border:1px solid #F0DCC2;box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(150,110,70,.6);
+  /* ================= 헤더 ================= */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .mark{
+    width:52px;height:52px;flex:none;border-radius:12px;display:grid;place-items:center;position:relative;
+    background:linear-gradient(155deg,#20304E,#111A2C);
+    border:1px solid rgba(201,169,110,.48);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 14px 28px -18px rgba(0,0,0,.95);
+    font-family:var(--serif);font-size:24px;font-weight:600;color:var(--brass-2);line-height:1;
   }
-  .brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.02em}
-  .brand p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
-  .brand p b{color:var(--ink-soft);font-weight:700}
-  .top-right{display:flex;align-items:center;gap:10px}
+  .mark::after{content:"";position:absolute;inset:5px;border:1px solid rgba(201,169,110,.26);border-radius:8px}
+  .overline{font-size:9px;letter-spacing:.28em;color:var(--brass);font-weight:800;text-transform:uppercase;opacity:.95}
+  .brand h1{margin:3px 0 0;font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.01em;color:#F8F3E8;line-height:1.15}
+  .brand p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+  .brand p b{color:var(--ink-2);font-weight:800}
+  .top-right{display:flex;align-items:center;gap:9px}
   .live{
     display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 12px;border-radius:999px;
-    background:#F0F6EC;border:1px solid #DCE9D6;color:#4C6B45;font-size:12.5px;font-weight:700;
-    box-shadow:0 1px 0 #fff inset;
+    background:rgba(111,207,151,.08);border:1px solid rgba(111,207,151,.28);color:#9EDCB8;
+    font-size:11.5px;font-weight:800;letter-spacing:.01em;
   }
-  .live .pulse{width:7px;height:7px;border-radius:50%;background:#6FA85E;position:relative}
-  .live .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #8BBE7A;opacity:.6;animation:ring 2.2s ease-out infinite}
-  @keyframes ring{0%{transform:scale(.5);opacity:.7}80%,100%{transform:scale(1.35);opacity:0}}
+  .live .pulse{width:6px;height:6px;border-radius:50%;background:var(--ok);position:relative;flex:none}
+  .live .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ok);opacity:.5;animation:ring 2.4s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.5);opacity:.65}80%,100%{transform:scale(1.5);opacity:0}}
   .clock{
-    font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--ink-soft);
-    padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+    font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:800;color:var(--brass-2);
+    padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.03);
+    border:1px solid var(--line-2);letter-spacing:.06em;
   }
 
-  /* ---------- 레이아웃 ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:20px;align-items:start}
-  @media (max-width:1080px){.layout{grid-template-columns:1fr}}
+  /* ================= 레이아웃 ================= */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:18px;align-items:start}
+  .col-main{display:flex;flex-direction:column;gap:13px;min-width:0}
+  .card{
+    background:linear-gradient(180deg,rgba(24,34,56,.88),rgba(14,21,36,.94));
+    border:1px solid var(--line-2);border-radius:var(--r);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 30px 64px -38px rgba(0,0,0,.95);
+  }
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  /* ================= 오피스 ================= */
+  .office-card{padding:13px 13px 12px;overflow:hidden}
+  .office-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 5px 10px;flex-wrap:wrap}
+  .oh-l{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .office-head h2{margin:0;font-family:var(--serif);font-size:17px;font-weight:700;color:#F8F3E8;letter-spacing:.02em}
+  .oh-sub{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-3);font-weight:800}
+  .hint{font-size:11px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+  .hint::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.8}
 
-  /* ---------- 오피스 ---------- */
-  .office-card{padding:14px 14px 12px;overflow:hidden}
-  .office-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 11px;flex-wrap:wrap}
-  .office-head h2{margin:0;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px}
-  .office-head h2 span{font-size:15px}
-  .hint{font-size:11.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px}
-  .hint i{font-style:normal;opacity:.75}
   .office{
-    position:relative;width:100%;aspect-ratio:900/700;border-radius:15px;overflow:hidden;
+    position:relative;width:100%;aspect-ratio:900/700;border-radius:12px;overflow:hidden;
     container-type:inline-size;
-    background:#EBD8C0;
-    box-shadow:inset 0 0 0 1px rgba(120,90,60,.09),inset 0 0 40px rgba(120,90,60,.10);
+    background:#0A0F19;
+    box-shadow:inset 0 0 0 1px rgba(201,169,110,.14),inset 0 18px 50px rgba(0,0,0,.55);
     isolation:isolate;
+    touch-action:manipulation;
   }
   .office svg.room{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .actors{position:absolute;inset:0}
+  .office svg.room text{font-family:var(--sans)}
+  .station{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+  .station .ring{opacity:0;transition:opacity .22s ease}
+  .station:hover .ring{opacity:.45}
+  .station.on .ring{opacity:1}
+  .station .desk-top{transition:filter .2s ease}
+  .station:hover .desk-top{filter:brightness(1.14)}
+  .station.on .desk-top{filter:brightness(1.18)}
+  .station:focus-visible .ring{opacity:1}
+
+  /* 캐릭터 */
+  .actors{position:absolute;inset:0;pointer-events:none}
   .actor{
     position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);
-    width:clamp(46px,9.2cqw,84px);
+    width:clamp(44px,8.9cqw,80px);
     transform:translate(-50%,-100%);
-    cursor:pointer;-webkit-tap-highlight-color:transparent;
-    z-index:4;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:4;outline:none;pointer-events:auto;
     transition:opacity .3s ease,filter .3s ease;
   }
-  .actor:focus-visible{outline:none}
-  .actor:focus-visible .fig{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px var(--c))}
   .fig{width:100%;height:auto;display:block;transform-origin:50% 100%;transition:transform .25s ease}
-  .fig svg{display:block;width:100%;height:auto;animation:bob 3.4s ease-in-out infinite}
-  .actor:hover .fig{transform:translateY(-2px) scale(1.05)}
+  .fig svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 7px rgba(0,0,0,.6));animation:bob 3.6s ease-in-out infinite}
+  .actor:hover .fig,.actor:focus-visible .fig{transform:translateY(-2px) scale(1.05)}
   .actor:nth-child(2) .fig svg{animation-duration:4.1s;animation-delay:-.6s}
   .actor:nth-child(3) .fig svg{animation-duration:3.7s;animation-delay:-1.4s}
   .actor:nth-child(4) .fig svg{animation-duration:4.5s;animation-delay:-2.2s}
@@ -115,172 +142,268 @@
   .actor:nth-child(6) .fig svg{animation-duration:4.3s;animation-delay:-2.8s}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 
+  /* 말풍선 */
   .bubble{
-    position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:6px;
-    width:clamp(90px,15.6cqw,152px);
-    background:#FFFDFA;border:1px solid #EFE2D0;border-radius:11px;
-    padding:6px 8px 7px;box-shadow:0 4px 12px -6px rgba(90,66,44,.35),0 1px 0 #fff inset;
-    text-align:left;transition:box-shadow .25s ease,width .25s ease;
+    position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:7px;
+    width:clamp(92px,14.6cqw,138px);
+    background:linear-gradient(180deg,#FCF8EE,#F4EDDD);
+    border:1px solid rgba(201,169,110,.46);border-radius:9px;
+    padding:6px 8px 7px;
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.85),0 1px 0 #fff inset;
+    text-align:left;transition:box-shadow .25s ease,width .25s ease,border-color .25s ease;
   }
   .bubble::after{
     content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;
-    background:#FFFDFA;border-right:1px solid #EFE2D0;border-bottom:1px solid #EFE2D0;
+    background:#F4EDDD;border-right:1px solid rgba(201,169,110,.46);border-bottom:1px solid rgba(201,169,110,.46);
     transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:2px;
   }
-  .actor.below .bubble{bottom:auto;top:100%;margin-bottom:0;margin-top:7px}
-  .actor.below .bubble::after{bottom:auto;top:-5px;border:0;border-left:1px solid #EFE2D0;border-top:1px solid #EFE2D0;border-radius:2px 0 0 0}
+  .actor.below .bubble{bottom:auto;top:100%;margin-bottom:0;margin-top:8px}
+  .actor.below .bubble::after{bottom:auto;top:-5px;border:0;border-left:1px solid rgba(201,169,110,.46);border-top:1px solid rgba(201,169,110,.46);border-radius:2px 0 0 0}
   .actor.edge-left .bubble{left:0;transform:none}
   .actor.edge-left .bubble::after{left:30%}
   .actor.edge-right .bubble{left:auto;right:0;transform:none}
   .actor.edge-right .bubble::after{left:70%}
-  .b-head{display:flex;align-items:baseline;gap:4px;margin-bottom:2px;line-height:1.2}
-  .b-dot{width:5px;height:5px;border-radius:50%;background:var(--c);flex:none;align-self:center;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 22%,transparent)}
-  .b-name{font-size:clamp(7.8px,1.12cqw,10px);font-weight:800;color:var(--ink-soft);letter-spacing:-0.02em}
-  .b-role{font-size:clamp(6.8px,.95cqw,8.6px);color:#A4927F;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .b-head{display:flex;align-items:baseline;gap:4px;margin-bottom:3px;line-height:1.15}
+  .b-dot{width:5px;height:5px;border-radius:50%;background:var(--c);flex:none;align-self:center;box-shadow:0 0 0 2px rgba(201,169,110,.16)}
+  .b-name{font-size:clamp(8px,1.1cqw,10px);font-weight:800;color:#2A2118;letter-spacing:-0.02em;white-space:nowrap}
+  .b-role{font-size:clamp(6.6px,.9cqw,8.2px);color:#8A7654;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .b-text{
-    font-size:clamp(8.4px,1.24cqw,11.2px);line-height:1.34;color:#4A3A31;font-weight:600;
-    display:block;transition:opacity .26s ease;word-break:keep-all;
+    font-size:clamp(8.2px,1.16cqw,10.6px);line-height:1.35;color:#41362A;font-weight:700;
+    display:block;word-break:keep-all;transition:opacity .26s ease;
   }
-  .b-more{display:none}
   .actor.active{z-index:30}
   .actor.active .bubble{
-    width:clamp(154px,23.5cqw,218px);padding:9px 11px 10px;border-radius:13px;
-    border-color:color-mix(in srgb,var(--c) 55%,#EFE2D0);
-    box-shadow:0 10px 30px -12px rgba(90,66,44,.5),0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent);
+    width:clamp(150px,22.5cqw,206px);padding:9px 11px 10px;border-radius:11px;
+    border-color:rgba(201,169,110,.9);
+    background:linear-gradient(180deg,#FFFAF0,#F6EEDD);
+    box-shadow:0 18px 38px -16px rgba(0,0,0,.9),0 0 0 3px rgba(201,169,110,.18);
   }
-  .actor.active .b-name{font-size:clamp(9px,1.3cqw,11.4px)}
-  .actor.active .b-role{font-size:clamp(7.4px,1.02cqw,9.2px)}
-  .actor.active .b-text{font-size:clamp(9px,1.34cqw,11.8px);font-weight:700}
-  .actor.active .b-more{display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #ECE0CE}
-  .b-more ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}
-  .b-more li{font-size:clamp(7.6px,1.08cqw,10px);line-height:1.4;color:#6B594C;display:flex;gap:5px;font-weight:500}
-  .b-more li::before{content:"";width:3px;height:3px;border-radius:50%;background:color-mix(in srgb,var(--c) 75%,#fff);margin-top:5px;flex:none}
-  .office.has-active .actor:not(.active){opacity:.55;filter:saturate(.85)}
-  .dot{display:none}
+  .actor.active .b-name{font-size:clamp(9.4px,1.28cqw,11.4px)}
+  .actor.active .b-role{font-size:clamp(7.6px,1cqw,9px)}
+  .actor.active .b-text{font-size:clamp(9px,1.3cqw,11.6px)}
+  .office.has-active .actor:not(.active){opacity:.62;filter:saturate(.8)}
+  .dot{
+    display:none;position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+    background:var(--c);box-shadow:0 0 0 2px #0A0F19,0 0 8px 2px rgba(201,169,110,.5);
+  }
 
-  .office-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 1px;flex-wrap:wrap}
-  .legend{display:flex;gap:12px;flex-wrap:wrap}
-  .legend span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-weight:600}
-  .legend i{width:6px;height:6px;border-radius:50%;display:inline-block}
-  .foot-note{font-size:11px;color:#A08C79;font-weight:500}
+  /* ================= 직원 카드 ================= */
+  /* 전용 데스크 보드 */
+  .deskboard{margin-top:11px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .dsk{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:11px;text-align:left;
+    background:rgba(255,255,255,.026);border:1px solid rgba(201,169,110,.14);
+    font-family:inherit;cursor:pointer;transition:background .18s,border-color .18s;min-width:0;
+  }
+  .dsk:hover{background:rgba(201,169,110,.07);border-color:rgba(201,169,110,.32)}
+  .dsk:focus-visible{outline:2px solid rgba(201,169,110,.6);outline-offset:2px}
+  .dsk[aria-pressed="true"]{background:linear-gradient(180deg,rgba(201,169,110,.17),rgba(201,169,110,.06));border-color:rgba(201,169,110,.5)}
+  .dsk-av{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:11.5px;font-weight:900;color:#fff;flex:none;box-shadow:inset 0 -8px 12px -8px rgba(0,0,0,.6)}
+  .dsk-main{min-width:0;flex:1}
+  .dsk-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .dsk-nm{display:block;font-size:12.3px;font-weight:800;color:var(--ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dsk-role{display:block;font-size:9.4px;color:var(--brass-3);font-weight:800;margin-top:2px;letter-spacing:.01em}
+  .dsk-task{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9.8px;line-height:1.4;color:var(--muted-2);font-weight:600;margin-top:5px;word-break:keep-all}
+  .dsk-no{font-size:8.6px;font-weight:800;color:var(--brass-3);letter-spacing:.08em;display:flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+  .dsk-no i{width:5px;height:5px;border-radius:50%;flex:none}
 
-  /* ---------- 사이드바 ---------- */
-  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
-  @media (max-width:1080px){.side{position:static}}
-  .side-head{padding:18px 18px 16px;background:linear-gradient(165deg,#FFFBF3,#FFF7EC);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .dossier{
+    margin-top:10px;display:flex;gap:14px;padding:13px 15px;border-radius:13px;
+    background:linear-gradient(165deg,rgba(32,45,72,.78),rgba(17,25,42,.9));
+    border:1px solid var(--line-2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+  }
+  .d-portrait{
+    width:60px;height:60px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:radial-gradient(circle at 50% 26%,#24324E,#0C1421);
+    border:1px solid rgba(201,169,110,.45);
+    box-shadow:0 0 0 3px rgba(201,169,110,.07),inset 0 -10px 18px -12px #000;
+  }
+  .d-portrait svg{width:44px;height:44px;display:block}
+  .d-body{min-width:0;flex:1}
+  .d-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .d-name{font-family:var(--serif);font-size:18px;font-weight:700;color:#FBF6E9;line-height:1.1}
+  .d-role{font-size:10.5px;font-weight:800;color:var(--brass-2);padding:2.5px 7px;border-radius:5px;background:rgba(201,169,110,.13);border:1px solid rgba(201,169,110,.22)}
+  .d-state{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--ink-2);padding:2.5px 8px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+  .d-state i{width:5px;height:5px;border-radius:50%;background:var(--sc);box-shadow:0 0 6px var(--sc)}
+  .d-meta{margin-top:5px;font-size:10.5px;color:var(--muted-2);font-weight:700;letter-spacing:.02em}
+  .d-now{margin-top:7px;font-size:12px;line-height:1.5;color:var(--ink-2);font-weight:600;word-break:keep-all}
+  .d-tasks{margin:9px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 18px}
+  .d-tasks li{font-size:11.2px;line-height:1.45;color:var(--muted);font-weight:600;display:flex;gap:6px;word-break:keep-all}
+  .d-tasks li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--brass);opacity:.75;margin-top:6px;flex:none}
+
+  .office-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 5px 1px;flex-wrap:wrap}
+  .foot-note{font-size:10.5px;color:var(--muted-2);font-weight:600;letter-spacing:.01em}
+
+  /* 가동 중인 자동화 */
+  .auto-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .auto-grid-2 .auto-item{padding:7px 8px;gap:7px}
+  .auto-grid-2 .auto-item b{font-size:10.6px}
+  .auto-grid-2 .auto-item em{font-size:9.2px}
+  .auto-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.026);border:1px solid rgba(201,169,110,.12);min-width:0}
+  .auto-item .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.14);flex:none}
+  .auto-item .tx{min-width:0}
+  .auto-item b{display:block;font-size:11.4px;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .auto-item em{display:block;font-style:normal;font-size:9.6px;font-weight:700;color:var(--brass-3);margin-top:1px;font-variant-numeric:tabular-nums}
+
+  /* ================= 사이드바 ================= */
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:18px}
+  .side-head{
+    padding:17px 17px 16px;border-radius:var(--r);
+    background:linear-gradient(165deg,rgba(34,48,76,.9),rgba(15,23,40,.95));
+    border:1px solid var(--line-2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 64px -40px rgba(0,0,0,.95);
+  }
   .side-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .side-title h2{margin:0;font-size:16.5px;font-weight:800;line-height:1.25}
-  .side-title p{margin:5px 0 0;font-size:12px;color:var(--muted);font-weight:600}
-  .side-title p b{color:var(--ink-soft)}
+  .side-title h2{margin:4px 0 0;font-family:var(--serif);font-size:19px;font-weight:700;color:#F8F3E8;line-height:1.2}
+  .side-title p{margin:5px 0 0;font-size:11.5px;color:var(--muted);font-weight:600}
+  .side-title p b{color:var(--ink-2);font-weight:800}
   .badge{
     flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
-    background:#F1F7ED;border:1px solid #DCEAD4;color:#4E7345;font-size:11px;font-weight:800;
+    background:rgba(111,207,151,.09);border:1px solid rgba(111,207,151,.3);color:#9EDCB8;font-size:10.5px;font-weight:800;
   }
-  .badge .pulse{width:6px;height:6px;border-radius:50%;background:#6FA85E;position:relative}
-  .badge .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #8BBE7A;opacity:.55;animation:ring 2.4s ease-out infinite}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-  .stat{background:#fff;border:1px solid var(--line-soft);border-radius:13px;padding:11px 12px}
-  .stat b{display:block;font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-  .stat b i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
-  .stat span{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:700}
-  .stat.wait b{color:#C97A46}
-  .stat.auto b{color:#5C8555}
+  .badge .pulse{width:5px;height:5px;border-radius:50%;background:var(--ok);position:relative}
+  .badge .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ok);opacity:.5;animation:ring 2.6s ease-out infinite}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.028);border:1px solid rgba(201,169,110,.13);border-radius:11px;padding:10px 12px}
+  .stat b{display:block;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--brass-2);letter-spacing:.01em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .stat b i{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:800;color:var(--muted-2);margin-left:3px}
+  .stat span{display:block;margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:700}
+  .stat.wait b{color:var(--wait)}
+  .stat.auto b{color:var(--ok)}
 
-  .tabs{display:flex;gap:4px;padding:5px;background:#F6EEE3;border:1px solid var(--line);border-radius:13px}
+  .tabs{display:flex;gap:4px;padding:4px;background:rgba(7,11,20,.72);border:1px solid var(--line-2);border-radius:11px;margin:11px 11px 0}
   .tabs button{
-    flex:1;appearance:none;border:0;background:transparent;padding:9px 6px;border-radius:9px;
-    font-family:inherit;font-size:12.5px;font-weight:800;color:#97836F;cursor:pointer;transition:.2s;
+    flex:1;appearance:none;border:0;background:transparent;padding:8px 6px;border-radius:8px;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:var(--muted-2);cursor:pointer;transition:.2s;
   }
-  .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(90,66,44,.12)}
-  .panel{padding:16px 16px 18px;display:flex;flex-direction:column;gap:16px}
+  .tabs button[aria-selected="true"]{
+    background:linear-gradient(180deg,#27354F,#1A2440);color:var(--brass-2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -10px #000;
+  }
+  .panel{padding:15px 16px 17px;display:flex;flex-direction:column;gap:15px}
   .panel[hidden]{display:none}
-  .sec-h{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:#9A8674;letter-spacing:.02em;margin:0 0 9px}
-  .sec-h em{font-style:normal;font-weight:700;color:#B6A491;font-size:11px}
-  .sec-h .rule{flex:1;height:1px;background:var(--line-soft)}
-  .sec-h .chip{font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:#FBEDE5;color:#C4713F}
+  .sec-h{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#A98F63;letter-spacing:.04em;margin:0 0 8px}
+  .sec-h em{font-style:normal;font-weight:800;color:var(--muted-2);font-size:10.5px}
+  .sec-h .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,169,110,.22),rgba(201,169,110,.04))}
+  .sec-h .chip-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.06)}
+  .sec-h .chip-tag.hot{background:rgba(201,169,110,.14);color:var(--brass-2);border-color:rgba(201,169,110,.3)}
 
-  .ev{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line-soft)}
+  .ev{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(201,169,110,.11)}
   .ev:last-child{border-bottom:0;padding-bottom:0}
-  .ev .t{
-    flex:none;width:52px;font-size:10.5px;font-weight:800;color:#A6927F;font-variant-numeric:tabular-nums;
-    padding-top:1px;line-height:1.45;
-  }
-  .ev .t.all{color:#8E7C6D}
+  .ev .t{flex:none;width:50px;font-size:10.5px;font-weight:800;color:var(--brass-3);font-variant-numeric:tabular-nums;padding-top:1px;line-height:1.4}
+  .ev .t.all{color:var(--muted-2);letter-spacing:.01em}
   .ev .body{min-width:0}
-  .ev .ti{font-size:12.8px;font-weight:700;line-height:1.35;color:var(--ink);word-break:keep-all}
-  .ev .meta{font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:600;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .tag{font-size:9.6px;font-weight:800;padding:2px 6px;border-radius:6px;background:#F3EEE6;color:#8B7767;letter-spacing:-0.01em}
-  .tag.edu{background:#EFF4EA;color:#5C8555}
-  .tag.acad{background:#EEF1FA;color:#4E6BA8}
-  .tag.warn{background:#FDEDE6;color:#C4673A}
-  .ev.today .ti{position:relative}
+  .ev .ti{font-size:12.6px;font-weight:700;line-height:1.35;color:var(--ink);word-break:keep-all}
+  .ev .meta{font-size:10.2px;color:var(--muted-2);margin-top:3px;font-weight:600;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:9.4px;font-weight:800;padding:1.5px 6px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--muted);letter-spacing:-0.01em}
+  .tag.edu{background:rgba(111,207,151,.12);color:#8FD6AE}
+  .tag.edge{background:rgba(201,169,110,.16);color:var(--brass-2)}
+  .tag.warn{background:rgba(227,120,90,.16);color:#EEA48C}
+  .tag.auto{background:rgba(127,168,224,.14);color:#A8C6EE}
 
-  .task{display:flex;align-items:flex-start;gap:8px;padding:7.5px 0;border-bottom:1px dashed var(--line-soft)}
+  .task{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(201,169,110,.11)}
   .task:last-child{border-bottom:0;padding-bottom:0}
-  .task .box{width:14px;height:14px;border-radius:4.5px;border:1.6px solid #DCCDB8;flex:none;margin-top:1.5px;background:#fff}
-  .task .ti{font-size:12.3px;font-weight:650;line-height:1.35;color:var(--ink-soft);word-break:keep-all}
-  .task .when{font-size:10.3px;color:#A79380;font-weight:700;margin-top:2px}
+  .task .box{width:13px;height:13px;border-radius:3.5px;border:1.4px solid rgba(201,169,110,.4);flex:none;margin-top:2px;background:rgba(255,255,255,.03)}
+  .task .ti{font-size:12.2px;font-weight:700;line-height:1.34;color:var(--ink-2);word-break:keep-all}
+  .task .when{font-size:10px;color:var(--muted-2);font-weight:700;margin-top:2px}
 
-  .auto-row{display:flex;align-items:center;gap:9px;padding:7.5px 0;border-bottom:1px dashed var(--line-soft)}
+  .auto-row{display:flex;align-items:center;gap:9px;padding:6.5px 0;border-bottom:1px dashed rgba(201,169,110,.11)}
   .auto-row:last-child{border-bottom:0;padding-bottom:0}
-  .auto-row .ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;background:#F6EFE4;flex:none}
-  .auto-row .ti{flex:1;font-size:12.3px;font-weight:650;color:var(--ink-soft);min-width:0;word-break:keep-all}
-  .auto-row .tm{font-size:10.4px;font-weight:800;color:#93806D;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2.5px 7px;border-radius:6px;background:#F8F2E9}
+  .auto-row .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.045);border:1px solid rgba(201,169,110,.13);flex:none}
+  .auto-row .ti{flex:1;font-size:12.1px;font-weight:700;color:var(--ink-2);min-width:0;word-break:keep-all}
+  .auto-row .tm{font-size:9.8px;font-weight:800;color:var(--brass-3);font-variant-numeric:tabular-nums;white-space:nowrap;padding:2.5px 7px;border-radius:5px;background:rgba(255,255,255,.045)}
 
-  .team{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+  .team{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(201,169,110,.11)}
   .team:last-of-type{border-bottom:0}
   .team .av{
-    width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;
-    font-size:11px;font-weight:900;color:#fff;box-shadow:inset 0 -8px 12px -8px rgba(0,0,0,.4);
+    width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+    font-size:11px;font-weight:900;color:#fff;box-shadow:inset 0 -8px 12px -8px rgba(0,0,0,.6),0 0 0 1px rgba(201,169,110,.2);
   }
-  .team .nm{font-size:12.6px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .team .rl{font-size:9.8px;font-weight:800;color:#A08C79;background:#F6F0E7;padding:1.5px 5px;border-radius:5px}
-  .team .ds{font-size:11.3px;color:var(--muted);line-height:1.4;margin-top:3px;font-weight:500;word-break:keep-all}
+  .team .nm{font-size:12.4px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink)}
+  .team .rl{font-size:9.4px;font-weight:800;color:var(--brass-3);background:rgba(201,169,110,.11);padding:1.5px 5px;border-radius:4px}
+  .team .ds{font-size:11px;color:var(--muted-2);line-height:1.42;margin-top:3px;font-weight:600;word-break:keep-all}
+  .team .dk{font-size:9.8px;font-weight:800;color:var(--brass-3);margin-top:3px;letter-spacing:.04em}
 
-  .notion-link{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;
-    padding:12px 14px;border-radius:13px;text-decoration:none;color:#2F2A26;
-    background:#FFFDF8;border:1px solid var(--line);box-shadow:0 1px 2px rgba(90,66,44,.05);
+  .link-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 13px;border-radius:11px;text-decoration:none;color:var(--ink);
+    background:rgba(255,255,255,.035);border:1px solid rgba(201,169,110,.16);
     transition:.2s;
   }
-  .notion-link:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(90,66,44,.5);border-color:#E0D0BA}
-  .notion-link .l{display:flex;align-items:center;gap:9px;min-width:0}
-  .notion-link .n{width:24px;height:24px;border-radius:7px;background:#201F1E;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
-  .notion-link b{display:block;font-size:12.4px;font-weight:800}
-  .notion-link small{display:block;font-size:10.4px;color:var(--muted);margin-top:1px;font-weight:600}
-  .notion-link .arrow{font-size:14px;color:#B9A48F}
+  .link-row:hover{transform:translateY(-1px);border-color:rgba(201,169,110,.42);background:rgba(201,169,110,.08)}
+  .link-row .l{display:flex;align-items:center;gap:9px;min-width:0}
+  .link-row .ico{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;background:#0E1524;border:1px solid rgba(201,169,110,.28);color:var(--brass-2)}
+  .link-row b{display:block;font-size:12.2px;font-weight:800;color:var(--ink)}
+  .link-row small{display:block;font-size:10px;color:var(--muted-2);margin-top:1px;font-weight:600}
+  .link-row .arrow{font-size:13px;color:var(--brass-3)}
+  .links{display:flex;flex-direction:column;gap:8px}
 
-  .side-foot{padding:0 6px;font-size:10.8px;color:#AE9B87;line-height:1.6;font-weight:500;text-align:center}
+  .side-foot{padding:0 6px;font-size:10.4px;color:var(--muted-2);line-height:1.6;font-weight:600;text-align:center}
 
+  /* ================= 반응형 ================= */
+  @media (max-width:1080px){
+    .layout{grid-template-columns:1fr}
+    .side{position:static}
+  }
   @media (max-width:640px){
-    .wrap{padding:14px 12px 28px}
-    .brand h1{font-size:17px}
-    .brand-mark{width:42px;height:42px;font-size:20px}
-    .office-card{padding:10px 10px 8px;border-radius:17px}
-    .office-head{padding-bottom:8px}
-    .office{aspect-ratio:900/735}
-    .actor{width:clamp(34px,10.6cqw,62px)}
+    .wrap{padding:13px 11px 30px}
+    .top{gap:10px;margin-bottom:13px}
+    .mark{width:44px;height:44px;font-size:20px;border-radius:10px}
+    .brand h1{font-size:20px}
+    .brand p{font-size:11px}
+    .overline{font-size:8px;letter-spacing:.22em}
+    .top-right{gap:6px;margin-left:auto}
+    .live{padding:6px 10px 6px 9px;font-size:10.5px}
+    .clock{font-size:11px;padding:6px 10px}
+    .office-card{padding:10px 9px 10px;border-radius:14px}
+    .office-head{padding:2px 3px 8px;gap:6px}
+    .office-head h2{font-size:15.5px}
+    .oh-sub{font-size:8.5px;letter-spacing:.12em}
+    .hint{font-size:10px}
+    .office{border-radius:10px}
     .bubble{display:none}
-    .actor.peek .bubble{display:block;width:clamp(120px,42cqw,178px);padding:6px 8px 7px}
-    .actor.peek .b-more{display:none}
-    .actor.peek .dot{display:none}
-    .actor.peek .b-text{font-size:clamp(10px,3cqw,12px)}
-    .actor.peek .b-name{font-size:10px}
-    .actor.peek .b-role{font-size:8.6px}
-    .actor.active .bubble{display:block;width:clamp(158px,54cqw,236px);padding:8px 10px 9px}
-    .actor.active .b-name{font-size:11px}
-    .actor.active .b-role{font-size:9px}
-    .actor.active .b-text{font-size:clamp(10.5px,3.1cqw,13px)}
-    .actor.active .b-more li{font-size:clamp(9.5px,2.8cqw,11.5px)}
-    .office.has-active .actor:not(.active){opacity:.7;filter:saturate(.9)}
-    .dot{display:block;position:absolute;left:50%;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px #FFFDF8,0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+    .office.picked .actor.active .bubble{
+      display:block;width:clamp(114px,35cqw,150px);padding:6px 8px 7px;border-radius:9px;
+      box-shadow:0 14px 26px -14px rgba(0,0,0,.9),0 0 0 2px rgba(201,169,110,.2);
+    }
+    .actor.active .b-name{font-size:9.4px}
+    .actor.active .b-role{font-size:7.6px}
+    .actor.active .b-text{font-size:9.4px;line-height:1.32}
+    .dot{display:block}
     .actor.active .dot{display:none}
-    .actor.below .dot{top:auto;bottom:-4px}
-    .office-foot{padding-top:8px}
-    .legend{gap:9px}
-    .legend span{font-size:10px}
-    .panel{padding:14px 13px 16px}
-    .side-head{padding:15px 15px 14px}
+    .office.has-active .actor:not(.active){opacity:.74;filter:saturate(.88)}
+    .deskboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+    .dsk{padding:8px;gap:8px}
+    .dsk-av{width:26px;height:26px;font-size:10px;border-radius:7px}
+    .dsk-nm{font-size:11px}
+    .dsk-role{font-size:8.6px;margin-top:1px}
+    .dsk-task{font-size:9.2px;margin-top:3px;-webkit-line-clamp:1}
+    .dsk-no{font-size:8px}
+    .auto-item{padding:7px 8px;gap:7px}
+    .auto-item b{font-size:10.6px}
+    .auto-item em{font-size:9px}
+    .dossier{flex-direction:row;gap:11px;padding:11px 12px;margin-top:9px}
+    .d-portrait{width:46px;height:46px}
+    .d-portrait svg{width:34px;height:34px}
+    .d-name{font-size:16px}
+    .d-role{font-size:9.6px;padding:2px 6px}
+    .d-state{font-size:9.2px;padding:2px 7px}
+    .d-now{font-size:11.2px;margin-top:6px}
+    .d-tasks{margin-top:7px;grid-template-columns:1fr;gap:2px}
+    .d-tasks li{font-size:10.4px}
+    .office-foot{padding:9px 3px 0}
+    .foot-note{font-size:9.6px;line-height:1.5}
+    .side-head{padding:14px 14px 13px}
+    .side-title h2{font-size:17px}
+    .stat b{font-size:19px}
+    .panel{padding:13px 13px 15px;gap:13px}
+    .link-row{padding:10px 11px}
+  }
+  @media (max-width:380px){
+    .brand h1{font-size:18px}
+    .dsk{padding:6px 7px;gap:6px}
+    .dsk-nm{font-size:10.4px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -292,502 +415,615 @@
 
   <header class="top">
     <div class="brand">
-      <div class="brand-mark">🏢</div>
+      <div class="mark">D</div>
       <div>
+        <div class="overline">Dora &amp; Partners · AI Office</div>
         <h1>AI 사무실 본부</h1>
-        <p><b>Dora (한승미)</b> · 2026년 11월 15일 일요일</p>
+        <p><b>한승미</b> Dora · 2026년 12월 16일 수요일</p>
       </div>
     </div>
     <div class="top-right">
-      <div class="live"><span class="pulse"></span>가동 중</div>
-      <div class="clock" id="clock">09:47</div>
+      <div class="live"><span class="pulse"></span>가동 중 · 6석</div>
+      <div class="clock" id="clock">21:28</div>
     </div>
   </header>
 
   <main class="layout">
 
-    <!-- ============ 가상 오피스 ============ -->
+    <div class="col-main">
+
+    <!-- ==================== 가상 오피스 ==================== -->
     <section class="card office-card" aria-label="2D 가상 오피스">
       <div class="office-head">
-        <h2><span>🪟</span>가상 오피스 <span style="font-size:11px;font-weight:700;color:#A08C79">6명 근무 중</span></h2>
-        <div class="hint"><i>👆</i>직원을 누르면 자세한 업무가 보여요</div>
+        <div class="oh-l">
+          <h2>가상 오피스</h2>
+          <span class="oh-sub">Boutique Law Office · 6 Desks</span>
+        </div>
+        <div class="hint">직원이나 데스크를 누르면 상세 업무가 보여요</div>
       </div>
 
       <div class="office" id="office">
-        <svg class="room" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="room" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F6E9D7"/><stop offset="1" stop-color="#EBD6BD"/>
+              <stop offset="0" stop-color="#1E2A45"/><stop offset=".55" stop-color="#16203A"/><stop offset="1" stop-color="#101828"/>
             </linearGradient>
-            <linearGradient id="floorG" x1="0" y1="0" x2=".35" y2="1">
-              <stop offset="0" stop-color="#F1DFC7"/><stop offset="1" stop-color="#E4C7A5"/>
+            <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#050A14"/><stop offset=".55" stop-color="#0E1B31"/><stop offset="1" stop-color="#1B3050"/>
             </linearGradient>
-            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#B9DFF0"/><stop offset="1" stop-color="#EAF6FA"/>
+            <linearGradient id="walnutG" x1="0" y1="0" x2=".18" y2="1">
+              <stop offset="0" stop-color="#724C2D"/><stop offset=".45" stop-color="#5C3A22"/><stop offset="1" stop-color="#3F2515"/>
             </linearGradient>
-            <linearGradient id="wallShadow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7A5A3E" stop-opacity=".16"/>
-              <stop offset="1" stop-color="#7A5A3E" stop-opacity="0"/>
+            <linearGradient id="mahogG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4A2C1B"/><stop offset="1" stop-color="#2A170D"/>
             </linearGradient>
-            <radialGradient id="vign" cx=".5" cy=".45" r=".75">
-              <stop offset=".55" stop-color="#5B3F28" stop-opacity="0"/>
-              <stop offset="1" stop-color="#5B3F28" stop-opacity=".13"/>
+            <linearGradient id="marbleG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F4F0E8"/><stop offset=".5" stop-color="#E3DDD1"/><stop offset="1" stop-color="#CEC7B7"/>
+            </linearGradient>
+            <linearGradient id="brassG" x1="0" y1="0" x2=".35" y2="1">
+              <stop offset="0" stop-color="#F1DCB2"/><stop offset=".45" stop-color="#C9A96E"/><stop offset="1" stop-color="#93763D"/>
+            </linearGradient>
+            <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9EC3D2" stop-opacity=".34"/>
+              <stop offset=".5" stop-color="#DCEEF5" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#8FB4C4" stop-opacity=".30"/>
+            </linearGradient>
+            <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#26425F"/><stop offset="1" stop-color="#122336"/>
+            </linearGradient>
+            <linearGradient id="floorLightG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFD8A8" stop-opacity=".18"/>
+              <stop offset=".45" stop-color="#FFD8A8" stop-opacity=".05"/>
+              <stop offset="1" stop-color="#000000" stop-opacity=".22"/>
+            </linearGradient>
+            <linearGradient id="wallShadowG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000000" stop-opacity=".55"/><stop offset="1" stop-color="#000000" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="glowG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FFCF95" stop-opacity=".55"/><stop offset="1" stop-color="#FFCF95" stop-opacity="0"/>
             </radialGradient>
-            <pattern id="plank" width="130" height="46" patternUnits="userSpaceOnUse">
-              <rect x="0" y="45.1" width="130" height="1.1" fill="#D6B993" opacity=".55"/>
-              <rect x="64" y="0" width="1" height="46" fill="#D6B993" opacity=".33"/>
-              <rect x="0" y="23" width="64" height="1" fill="#D6B993" opacity=".28"/>
+            <radialGradient id="vignG" cx=".5" cy=".42" r=".82">
+              <stop offset=".48" stop-color="#04070E" stop-opacity="0"/><stop offset="1" stop-color="#04070E" stop-opacity=".62"/>
+            </radialGradient>
+            <pattern id="panelP" width="58" height="104" patternUnits="userSpaceOnUse">
+              <path d="M57.5 0 V104" stroke="#C9A96E" stroke-opacity=".055" stroke-width="1"/>
             </pattern>
+            <pattern id="herring" width="88" height="44" patternUnits="userSpaceOnUse">
+              <rect width="88" height="44" fill="#2A1B12"/>
+              <path d="M0 38 L44 0 L88 38 L88 29 L44 -9 L0 29 Z" fill="#4C3320"/>
+              <path d="M0 82 L44 44 L88 82 L88 73 L44 35 L0 73 Z" fill="#3E2818"/>
+              <path d="M0 38 L44 0 L88 38" fill="none" stroke="#1A1008" stroke-opacity=".55" stroke-width="1.1"/>
+              <path d="M0 82 L44 44 L88 82" fill="none" stroke="#1A1008" stroke-opacity=".55" stroke-width="1.1"/>
+            </pattern>
+            <pattern id="booksA" width="140" height="18" patternUnits="userSpaceOnUse">
+              <rect width="140" height="18" fill="#170F08"/>
+              <rect x="2" y="2" width="5" height="16" fill="#6E2E22"/>
+              <rect x="8" y="4" width="4" height="14" fill="#2E4664"/>
+              <rect x="13" y="1" width="6" height="17" fill="#3B5233"/>
+              <rect x="20" y="3" width="4" height="15" fill="#9A7B3C"/>
+              <rect x="25" y="5" width="5" height="13" fill="#54305F"/>
+              <rect x="31" y="2" width="5" height="16" fill="#7A3327"/>
+              <rect x="37" y="4" width="4" height="14" fill="#8C6B2F"/>
+              <rect x="42" y="1" width="6" height="17" fill="#2E4664"/>
+              <rect x="49" y="3" width="5" height="15" fill="#3B5233"/>
+              <rect x="55" y="5" width="4" height="13" fill="#6E2E22"/>
+              <rect x="60" y="2" width="6" height="16" fill="#9A7B3C"/>
+              <rect x="67" y="4" width="5" height="14" fill="#2E4664"/>
+              <rect x="73" y="1" width="4" height="17" fill="#54305F"/>
+              <rect x="78" y="5" width="6" height="13" fill="#3B5233"/>
+              <rect x="85" y="2" width="5" height="16" fill="#8C6B2F"/>
+              <rect x="91" y="4" width="4" height="14" fill="#6E2E22"/>
+              <rect x="96" y="1" width="6" height="17" fill="#7A3327"/>
+              <rect x="103" y="3" width="5" height="15" fill="#2E4664"/>
+              <rect x="109" y="5" width="4" height="13" fill="#9A7B3C"/>
+              <rect x="114" y="2" width="6" height="16" fill="#3B5233"/>
+              <rect x="121" y="4" width="5" height="14" fill="#54305F"/>
+              <rect x="127" y="1" width="4" height="17" fill="#8C6B2F"/>
+              <rect x="132" y="5" width="6" height="13" fill="#6E2E22"/>
+            </pattern>
+            <pattern id="booksB" width="140" height="18" patternUnits="userSpaceOnUse">
+              <rect width="140" height="18" fill="#150D07"/>
+              <rect x="1" y="3" width="5" height="15" fill="#3B5233"/>
+              <rect x="7" y="1" width="4" height="17" fill="#8C6B2F"/>
+              <rect x="12" y="4" width="6" height="14" fill="#2E4664"/>
+              <rect x="19" y="2" width="5" height="16" fill="#7A3327"/>
+              <rect x="25" y="5" width="4" height="13" fill="#9A7B3C"/>
+              <rect x="30" y="1" width="6" height="17" fill="#54305F"/>
+              <rect x="37" y="3" width="4" height="15" fill="#6E2E22"/>
+              <rect x="42" y="5" width="5" height="13" fill="#2E4664"/>
+              <rect x="48" y="2" width="5" height="16" fill="#3B5233"/>
+              <rect x="54" y="4" width="6" height="14" fill="#8C6B2F"/>
+              <rect x="61" y="1" width="4" height="17" fill="#7A3327"/>
+              <rect x="66" y="3" width="5" height="15" fill="#9A7B3C"/>
+              <rect x="72" y="5" width="5" height="13" fill="#54305F"/>
+              <rect x="78" y="2" width="6" height="16" fill="#2E4664"/>
+              <rect x="85" y="4" width="4" height="14" fill="#3B5233"/>
+              <rect x="90" y="1" width="5" height="17" fill="#6E2E22"/>
+              <rect x="96" y="3" width="6" height="15" fill="#8C6B2F"/>
+              <rect x="103" y="5" width="4" height="13" fill="#7A3327"/>
+              <rect x="108" y="2" width="5" height="16" fill="#2E4664"/>
+              <rect x="114" y="4" width="5" height="14" fill="#9A7B3C"/>
+              <rect x="120" y="1" width="6" height="17" fill="#3B5233"/>
+              <rect x="127" y="3" width="4" height="15" fill="#54305F"/>
+              <rect x="132" y="5" width="6" height="13" fill="#6E2E22"/>
+            </pattern>
+
+            <!-- 창문 프로토타입 -->
+            <g id="win">
+              <rect x="0" y="0" width="240" height="70" rx="1.5" fill="#0A1220" stroke="url(#brassG)" stroke-width="3"/>
+              <rect x="3" y="3" width="234" height="64" fill="url(#nightG)"/>
+              <g fill="#04080F" opacity=".94">
+                <rect x="3" y="44" width="22" height="23"/>
+                <rect x="27" y="52" width="16" height="15"/>
+                <rect x="45" y="36" width="20" height="31"/>
+                <rect x="67" y="48" width="14" height="19"/>
+                <rect x="83" y="28" width="24" height="39"/>
+                <rect x="109" y="46" width="18" height="21"/>
+                <rect x="129" y="38" width="22" height="29"/>
+                <rect x="153" y="54" width="16" height="13"/>
+                <rect x="171" y="32" width="26" height="35"/>
+                <rect x="199" y="47" width="18" height="20"/>
+                <rect x="219" y="40" width="18" height="27"/>
+              </g>
+              <g fill="#FFD79A" opacity=".55">
+                <rect x="49" y="41" width="3" height="3"/><rect x="56" y="41" width="3" height="3"/>
+                <rect x="49" y="49" width="3" height="3"/><rect x="56" y="57" width="3" height="3"/>
+                <rect x="88" y="33" width="3" height="3"/><rect x="95" y="33" width="3" height="3"/>
+                <rect x="88" y="41" width="3" height="3"/><rect x="102" y="49" width="3" height="3"/>
+                <rect x="176" y="37" width="3" height="3"/><rect x="184" y="37" width="3" height="3"/>
+                <rect x="176" y="45" width="3" height="3"/><rect x="191" y="53" width="3" height="3"/>
+                <rect x="134" y="43" width="3" height="3"/><rect x="142" y="51" width="3" height="3"/>
+                <rect x="223" y="45" width="3" height="3"/><rect x="230" y="53" width="3" height="3"/>
+              </g>
+              <circle cx="206" cy="16" r="6.5" fill="#F6E7C4" opacity=".9"/>
+              <circle cx="206" cy="16" r="14" fill="#F6E7C4" opacity=".10"/>
+              <path d="M120 3 V67" stroke="#A98950" stroke-width="2.2" opacity=".95"/>
+              <path d="M3 35 H237" stroke="#A98950" stroke-width="1.6" opacity=".85"/>
+              <path d="M8 62 L44 8" stroke="#DFF1F8" stroke-width="6" opacity=".05"/>
+            </g>
           </defs>
 
-          <!-- 벽 -->
-          <rect x="0" y="0" width="900" height="96" fill="url(#wallG)"/>
-          <rect x="0" y="88" width="900" height="9" fill="#E0C7AB"/>
-          <rect x="0" y="88" width="900" height="2.5" fill="#FAEEDD" opacity=".8"/>
+          <!-- ===== 벽 ===== -->
+          <rect x="0" y="0" width="900" height="104" fill="url(#wallG)"/>
+          <rect x="0" y="0" width="900" height="104" fill="url(#panelP)"/>
+          <rect x="0" y="8" width="900" height="1.4" fill="#C9A96E" opacity=".18"/>
+          <rect x="0" y="0" width="900" height="2" fill="#C9A96E" opacity=".3"/>
+          <rect x="0" y="96" width="900" height="1.4" fill="#C9A96E" opacity=".22"/>
+          <rect x="0" y="97.4" width="900" height="6.6" fill="#080D17"/>
 
-          <!-- 창문 3개 -->
+          <!-- 창문 -->
+          <use href="#win" transform="translate(44,16)"/>
+          <use href="#win" transform="translate(616,16)"/>
+
+          <!-- 대형 서가 (법률 서적) -->
           <g>
-            <g transform="translate(64,14)">
-              <rect x="0" y="0" width="212" height="66" rx="7" fill="#FAEFE0" stroke="#DCC3A6" stroke-width="2"/>
-              <rect x="5" y="5" width="202" height="56" rx="4" fill="url(#skyG)"/>
-              <circle cx="170" cy="22" r="12" fill="#FFE9B4" opacity=".95"/>
-              <circle cx="170" cy="22" r="19" fill="#FFE9B4" opacity=".28"/>
-              <path d="M40 40 q9-9 18 0 q10-7 18 2 q-6 5-14 4 h-22 q-4 0 0-6z" fill="#fff" opacity=".8"/>
-              <path d="M120 48 q7-7 15 0 q8-5 14 2 h-29z" fill="#fff" opacity=".55"/>
-              <rect x="103" y="5" width="4" height="56" fill="#FAEFE0"/>
-              <rect x="5" y="31" width="202" height="3.5" fill="#FAEFE0" opacity=".9"/>
-              <rect x="0" y="66" width="212" height="6" rx="3" fill="#E7CFB2"/>
+            <rect x="318" y="10" width="264" height="84" rx="3" fill="#241408" stroke="#6B4529" stroke-width="2.5"/>
+            <rect x="323" y="15" width="254" height="74" fill="#150D07"/>
+            <rect x="323" y="19" width="254" height="18" fill="url(#booksA)"/>
+            <rect x="323" y="44" width="254" height="18" fill="url(#booksB)"/>
+            <rect x="323" y="69" width="254" height="18" fill="url(#booksA)"/>
+            <g fill="#5A3A22">
+              <rect x="321" y="37" width="258" height="5"/>
+              <rect x="321" y="62" width="258" height="5"/>
+              <rect x="321" y="87" width="258" height="4"/>
             </g>
-            <g transform="translate(344,14)">
-              <rect x="0" y="0" width="212" height="66" rx="7" fill="#FAEFE0" stroke="#DCC3A6" stroke-width="2"/>
-              <rect x="5" y="5" width="202" height="56" rx="4" fill="url(#skyG)"/>
-              <path d="M58 34 q10-10 20 0 q10-7 18 2 q-6 6-14 5 h-24 q-5 0 0-7z" fill="#fff" opacity=".75"/>
-              <path d="M140 46 q8-8 16 0 q8-5 14 2 h-30z" fill="#fff" opacity=".5"/>
-              <rect x="103" y="5" width="4" height="56" fill="#FAEFE0"/>
-              <rect x="5" y="31" width="202" height="3.5" fill="#FAEFE0" opacity=".9"/>
-              <rect x="0" y="66" width="212" height="6" rx="3" fill="#E7CFB2"/>
+            <g fill="#C9A96E" opacity=".45">
+              <rect x="321" y="41" width="258" height=".9"/>
+              <rect x="321" y="66" width="258" height=".9"/>
+              <rect x="321" y="90" width="258" height=".9"/>
             </g>
-            <g transform="translate(624,14)">
-              <rect x="0" y="0" width="212" height="66" rx="7" fill="#FAEFE0" stroke="#DCC3A6" stroke-width="2"/>
-              <rect x="5" y="5" width="202" height="56" rx="4" fill="url(#skyG)"/>
-              <circle cx="42" cy="24" r="10" fill="#FFE9B4" opacity=".8"/>
-              <path d="M96 38 q9-9 18 0 q10-7 18 2 q-6 6-14 5 h-22 q-5 0 0-7z" fill="#fff" opacity=".7"/>
-              <rect x="103" y="5" width="4" height="56" fill="#FAEFE0"/>
-              <rect x="5" y="31" width="202" height="3.5" fill="#FAEFE0" opacity=".9"/>
-              <rect x="0" y="66" width="212" height="6" rx="3" fill="#E7CFB2"/>
-            </g>
-            <!-- 창가 소품 -->
-            <g transform="translate(600,74)">
-              <rect x="-7" y="0" width="14" height="11" rx="3" fill="#C98A62"/>
-              <path d="M0 1 q-7-7-3-13 q5 3 3 13z" fill="#7FA383"/>
-              <path d="M0 1 q7-8 4-14 q-6 4-4 14z" fill="#8FB392"/>
-            </g>
+            <rect x="577" y="18" width="3" height="70" fill="#3A2114" opacity=".8"/>
           </g>
 
-          <!-- 바닥 -->
-          <rect x="0" y="97" width="900" height="603" fill="url(#floorG)"/>
-          <rect x="0" y="97" width="900" height="603" fill="url(#plank)" opacity=".55"/>
-          <rect x="0" y="97" width="900" height="46" fill="url(#wallShadow)"/>
-
-          <!-- 창빛 -->
-          <g fill="#FFF6E4" opacity=".30">
-            <path d="M64 96 L276 96 L330 300 L118 300 Z"/>
-            <path d="M344 96 L556 96 L610 300 L398 300 Z"/>
-            <path d="M624 96 L836 96 L870 260 L700 260 Z"/>
-          </g>
-
-          <!-- 회의실 러그 -->
+          <!-- 벽 스콘 -->
           <g>
-            <rect x="34" y="132" width="278" height="272" rx="26" fill="#EFDCC6" opacity=".85"/>
-            <rect x="46" y="144" width="254" height="248" rx="20" fill="none" stroke="#E3CBB0" stroke-width="1.6" stroke-dasharray="7 6"/>
-            <text x="173" y="158" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3" fill="#BCA084">회의실</text>
+            <ellipse cx="300" cy="58" rx="27" ry="22" fill="url(#glowG)" opacity=".55"/>
+            <rect x="295" y="50" width="10" height="4" rx="2" fill="url(#brassG)"/>
+            <rect x="298" y="54" width="4" height="9" rx="1.6" fill="url(#brassG)" opacity=".85"/>
+            <ellipse cx="598" cy="58" rx="27" ry="22" fill="url(#glowG)" opacity=".55"/>
+            <rect x="593" y="50" width="10" height="4" rx="2" fill="url(#brassG)"/>
+            <rect x="596" y="54" width="4" height="9" rx="1.6" fill="url(#brassG)" opacity=".85"/>
           </g>
 
-          <!-- 회의실 유리 파티션 -->
-          <g opacity=".9">
-            <rect x="322" y="112" width="6" height="120" rx="3" fill="#BFD8D4" opacity=".55"/>
-            <rect x="322" y="286" width="6" height="150" rx="3" fill="#BFD8D4" opacity=".55"/>
-            <rect x="320" y="108" width="10" height="9" rx="2" fill="#CFC0AE"/>
-            <rect x="320" y="232" width="10" height="9" rx="2" fill="#CFC0AE"/>
-            <rect x="320" y="432" width="10" height="9" rx="2" fill="#CFC0AE"/>
-          </g>
+          <!-- ===== 바닥 : 헤링본 ===== -->
+          <rect x="0" y="104" width="900" height="596" fill="#2A1B12"/>
+          <rect x="0" y="104" width="900" height="596" fill="url(#herring)"/>
+          <rect x="0" y="104" width="900" height="596" fill="url(#floorLightG)"/>
+          <rect x="0" y="104" width="900" height="40" fill="url(#wallShadowG)"/>
 
-          <!-- 회의 테이블 -->
+          <!-- ===== 회의실 (유리 파티션) ===== -->
           <g>
-            <ellipse cx="173" cy="286" rx="86" ry="56" fill="#C9A57F" opacity=".18"/>
-            <ellipse cx="173" cy="278" rx="84" ry="55" fill="#F4E3CE" stroke="#DDBE9C" stroke-width="2"/>
-            <ellipse cx="173" cy="278" rx="66" ry="41" fill="#FBF1E4"/>
+            <rect x="26" y="120" width="304" height="330" rx="10" fill="#141E2E" opacity=".84"/>
+            <rect x="26" y="120" width="304" height="330" rx="10" fill="none" stroke="#C9A96E" stroke-opacity=".16"/>
+            <text x="178" y="151" text-anchor="middle" font-size="9.5" letter-spacing="4.4" fill="#C9A96E" opacity=".85" font-weight="700" font-family="Georgia,serif">MEETING ROOM</text>
+            <rect x="130" y="159" width="96" height="1" fill="#C9A96E" opacity=".35"/>
+            <text x="178" y="173" text-anchor="middle" font-size="7.4" letter-spacing="1.4" fill="#7C8798">회의실 · 대리석 테이블</text>
+
+            <!-- 테이블 -->
+            <ellipse cx="178" cy="342" rx="88" ry="13" fill="#000" opacity=".38"/>
+            <rect x="98" y="248" width="160" height="94" rx="7" fill="url(#marbleG)"/>
+            <g stroke="#B3A791" stroke-width=".9" fill="none" opacity=".45">
+              <path d="M104 302 q28 -24 56 -8 t54 -6"/>
+              <path d="M120 326 q30 -16 52 -2"/>
+              <path d="M152 254 q16 16 10 34"/>
+            </g>
+            <rect x="98" y="248" width="160" height="94" rx="7" fill="none" stroke="url(#brassG)" stroke-opacity=".5" stroke-width="1.4"/>
+            <!-- 서류·오브제 -->
             <g>
-              <rect x="128" y="256" width="26" height="17" rx="3" fill="#5C6A72"/>
-              <rect x="131" y="259" width="20" height="11" rx="2" fill="#8FB0BC"/>
-              <rect x="195" y="292" width="26" height="17" rx="3" fill="#5C6A72"/>
-              <rect x="198" y="295" width="20" height="11" rx="2" fill="#8FB0BC"/>
-              <circle cx="215" cy="262" r="5" fill="#FFFDF8" stroke="#DCC3A6"/>
-              <circle cx="130" cy="296" r="5" fill="#FFFDF8" stroke="#DCC3A6"/>
-              <rect x="164" y="272" width="18" height="12" rx="2" fill="#FFF" stroke="#E4D2BB" transform="rotate(-8 173 278)"/>
+              <rect x="112" y="264" width="21" height="28" rx="1.5" fill="#F5F0E5" transform="rotate(-6 122 278)"/>
+              <rect x="116" y="269" width="13" height="1.4" fill="#A79C8B" opacity=".8" transform="rotate(-6 122 278)"/>
+              <rect x="116" y="274" width="10" height="1.4" fill="#A79C8B" opacity=".6" transform="rotate(-6 122 278)"/>
+              <rect x="222" y="288" width="20" height="26" rx="1.5" fill="#6A2E28" transform="rotate(7 232 301)"/>
+              <rect x="226" y="293" width="12" height="1.4" fill="#D9B97E" opacity=".8" transform="rotate(7 232 301)"/>
+              <circle cx="178" cy="300" r="7" fill="url(#brassG)"/>
+              <circle cx="178" cy="300" r="3" fill="#FFF0CE" opacity=".8"/>
+              <path d="M185 300 q7 -2 6 5 q-1 5 -6 3" fill="none" stroke="#C9A96E" stroke-width="1.6"/>
+              <circle cx="152" cy="322" r="3.4" fill="#F3EEE2"/>
+              <circle cx="163" cy="318" r="3.4" fill="#F3EEE2"/>
+              <circle cx="204" cy="264" r="3.4" fill="#F3EEE2"/>
             </g>
-            <!-- 의자 4개 -->
-            <g>
-              <ellipse cx="173" cy="203" rx="20" ry="15" fill="#D98A63" stroke="#C6764F" stroke-width="1.5"/>
-              <ellipse cx="173" cy="201" rx="13" ry="9" fill="#E7A484"/>
-              <ellipse cx="90" cy="278" rx="15" ry="20" fill="#D98A63" stroke="#C6764F" stroke-width="1.5"/>
-              <ellipse cx="92" cy="278" rx="9" ry="13" fill="#E7A484"/>
-              <ellipse cx="256" cy="278" rx="15" ry="20" fill="#D98A63" stroke="#C6764F" stroke-width="1.5"/>
-              <ellipse cx="254" cy="278" rx="9" ry="13" fill="#E7A484"/>
-              <ellipse cx="173" cy="353" rx="20" ry="15" fill="#D98A63" stroke="#C6764F" stroke-width="1.5"/>
-              <ellipse cx="173" cy="355" rx="13" ry="9" fill="#E7A484"/>
-            </g>
-          </g>
-
-          <!-- 화이트보드 (오른쪽 벽) -->
-          <g>
-            <rect x="826" y="150" width="56" height="196" rx="8" fill="#FCF8F1" stroke="#DCC7AF" stroke-width="2"/>
-            <g stroke-width="2.4" stroke-linecap="round" opacity=".55">
-              <path d="M836 176 H872" stroke="#8FA8C8"/>
-              <path d="M836 190 H864" stroke="#C99A7A"/>
-              <path d="M836 204 H868" stroke="#9FB89A"/>
-              <path d="M836 232 H872" stroke="#8FA8C8"/>
-              <path d="M836 246 H858" stroke="#C99A7A"/>
-            </g>
-            <rect x="836" y="268" width="36" height="30" rx="4" fill="#F2E7D8" stroke="#E0CDB6"/>
-            <rect x="826" y="346" width="56" height="5" rx="2.5" fill="#E2CDB4"/>
-          </g>
-
-          <!-- 책장 -->
-          <g transform="translate(700,398)">
-            <rect x="0" y="0" width="128" height="42" rx="6" fill="#E8D2B6" stroke="#D2B593" stroke-width="1.6"/>
-            <rect x="4" y="4" width="120" height="34" rx="4" fill="#F6E8D6"/>
-            <g>
-              <rect x="10" y="9" width="7" height="24" rx="2" fill="#C98A62"/>
-              <rect x="19" y="11" width="6" height="22" rx="2" fill="#8FA8C8"/>
-              <rect x="27" y="8" width="8" height="25" rx="2" fill="#9FB89A"/>
-              <rect x="37" y="12" width="6" height="21" rx="2" fill="#D9B45E"/>
-              <rect x="45" y="9" width="7" height="24" rx="2" fill="#C98A62"/>
-              <rect x="60" y="13" width="22" height="20" rx="3" fill="#EDDCC6"/>
-              <rect x="88" y="10" width="7" height="23" rx="2" fill="#9FB89A"/>
-              <rect x="97" y="12" width="6" height="21" rx="2" fill="#8FA8C8"/>
-              <rect x="105" y="9" width="7" height="24" rx="2" fill="#D9B45E"/>
-            </g>
-          </g>
-
-          <!-- 라운지 러그 -->
-          <ellipse cx="742" cy="598" rx="152" ry="86" fill="#EDDCC8" opacity=".8"/>
-          <ellipse cx="742" cy="598" rx="132" ry="70" fill="none" stroke="#E0CBB1" stroke-width="1.6" stroke-dasharray="7 7"/>
-
-          <!-- 소파 -->
-          <g>
-            <ellipse cx="742" cy="512" rx="108" ry="20" fill="#8A6A4A" opacity=".13"/>
-            <rect x="628" y="452" width="212" height="56" rx="18" fill="#A6BE9F" stroke="#8FAA87" stroke-width="1.6"/>
-            <rect x="636" y="464" width="196" height="36" rx="12" fill="#B8CDAF"/>
-            <rect x="644" y="470" width="86" height="24" rx="8" fill="#C4D7BA"/>
-            <rect x="738" y="470" width="86" height="24" rx="8" fill="#C4D7BA"/>
-            <circle cx="636" cy="480" r="13" fill="#A6BE9F" stroke="#8FAA87" stroke-width="1.4"/>
-            <circle cx="832" cy="480" r="13" fill="#A6BE9F" stroke="#8FAA87" stroke-width="1.4"/>
-            <rect x="700" y="440" width="30" height="20" rx="6" fill="#E8B45E" stroke="#D9A24A" transform="rotate(-8 715 450)"/>
-          </g>
-
-          <!-- 커피 테이블 -->
-          <g>
-            <ellipse cx="740" cy="566" rx="68" ry="34" fill="#8A6A4A" opacity=".12"/>
-            <ellipse cx="740" cy="560" rx="66" ry="33" fill="#F3E2CD" stroke="#DDBE9C" stroke-width="1.8"/>
-            <ellipse cx="740" cy="558" rx="52" ry="24" fill="#FBF2E6"/>
-            <circle cx="722" cy="554" r="7" fill="#FFFDF8" stroke="#DCC3A6"/>
-            <circle cx="722" cy="554" r="3.5" fill="#C08B62"/>
-            <rect x="748" y="546" width="24" height="16" rx="3" fill="#FFF" stroke="#E4D2BB" transform="rotate(6 760 554)"/>
-          </g>
-
-          <!-- 스탠드 조명 -->
-          <g transform="translate(852,566)">
-            <ellipse cx="0" cy="26" rx="16" ry="6" fill="#8A6A4A" opacity=".14"/>
-            <rect x="-2" y="-6" width="4" height="32" rx="2" fill="#C9A57F"/>
-            <path d="M-16 -6 h32 l-7 -16 h-18 z" fill="#F2D9A8" stroke="#DDBE8C" stroke-width="1.4"/>
-            <ellipse cx="0" cy="-6" rx="16" ry="4.5" fill="#FFE9B4" opacity=".9"/>
-          </g>
-
-          <!-- 팬트리 (왼쪽 아래) -->
-          <g>
-            <ellipse cx="120" cy="524" rx="86" ry="16" fill="#8A6A4A" opacity=".12"/>
-            <rect x="42" y="478" width="158" height="44" rx="9" fill="#EFE0CC" stroke="#D8BE9F" stroke-width="1.6"/>
-            <rect x="48" y="484" width="146" height="32" rx="5" fill="#F9EEDF"/>
-            <g transform="translate(66,470)">
-              <rect x="0" y="0" width="26" height="16" rx="4" fill="#5C6A72"/>
-              <rect x="4" y="3" width="18" height="7" rx="2" fill="#8FB0BC"/>
-              <rect x="8" y="13" width="10" height="6" rx="2" fill="#48555C"/>
-            </g>
-            <g transform="translate(140,468)">
-              <rect x="0" y="0" width="16" height="14" rx="3" fill="#FFFDF8" stroke="#DCC3A6"/>
-              <circle cx="8" cy="5" r="3" fill="#8B6A4E"/>
-            </g>
-            <!-- 정수기 -->
-            <g transform="translate(240,486)">
-              <ellipse cx="0" cy="46" rx="22" ry="7" fill="#8A6A4A" opacity=".13"/>
-              <rect x="-18" y="4" width="36" height="42" rx="7" fill="#F7F2EA" stroke="#DCC9B1" stroke-width="1.4"/>
-              <rect x="-12" y="-12" width="24" height="20" rx="9" fill="#CFE4EE" stroke="#B9D2DE" stroke-width="1.4"/>
-              <rect x="-12" y="20" width="10" height="14" rx="3" fill="#D9C7AE"/>
-            </g>
-            <!-- 화분 -->
-            <g transform="translate(46,606)">
-              <ellipse cx="0" cy="34" rx="22" ry="7" fill="#8A6A4A" opacity=".13"/>
-              <path d="M-13 0 h26 l-4 32 h-18 z" fill="#C98A62"/>
-              <path d="M-13 0 h26 l-1 6 h-24 z" fill="#D99F79"/>
-              <path d="M0 -2 q-20-14-8-30 q14 8 8 30z" fill="#7FA383"/>
-              <path d="M0 -2 q20-16 7-32 q-15 10-7 32z" fill="#8FB392"/>
-              <path d="M0 -4 q-4-22 6-30 q6 14-6 30z" fill="#6E9474"/>
-            </g>
-          </g>
-
-          <!-- 업무 데스크 2개 -->
-          <g>
-            <!-- 데스크 A -->
-            <ellipse cx="393" cy="250" rx="82" ry="14" fill="#8A6A4A" opacity=".13"/>
-            <rect x="318" y="158" width="152" height="88" rx="12" fill="#F8EBD9" stroke="#DFC4A6" stroke-width="1.8"/>
-            <rect x="326" y="166" width="136" height="72" rx="8" fill="#FCF4E8"/>
-            <g transform="translate(348,172)">
-              <rect x="0" y="0" width="70" height="14" rx="3" fill="#4E5B63"/>
-              <rect x="3" y="2.5" width="64" height="9" rx="1.6" fill="#7E9AA6"/>
-              <rect x="31" y="14" width="8" height="5" fill="#5F6D75"/>
-              <rect x="23" y="19" width="24" height="4" rx="2" fill="#6E7C84"/>
-            </g>
-            <rect x="348" y="206" width="52" height="15" rx="3" fill="#F1E4D2" stroke="#DFCBB2"/>
-            <g transform="translate(428,204)">
-              <circle cx="0" cy="0" r="6" fill="#FFFDF8" stroke="#DCC3A6"/>
-              <circle cx="0" cy="0" r="2.6" fill="#B07B54"/>
-            </g>
-            <rect x="416" y="168" width="22" height="28" rx="2" fill="#FFF" stroke="#E6D5BE" transform="rotate(-7 427 182)"/>
-            <rect x="440" y="176" width="18" height="22" rx="2" fill="#FFF8EE" stroke="#E6D5BE" transform="rotate(9 449 187)"/>
             <!-- 의자 -->
-            <ellipse cx="393" cy="268" rx="24" ry="13" fill="#C98A62" opacity=".85"/>
-            <rect x="372" y="256" width="42" height="20" rx="9" fill="#D98A63" stroke="#C6764F" stroke-width="1.3"/>
-            <ellipse cx="393" cy="264" rx="15" ry="8" fill="#E7A484"/>
-
-            <!-- 데스크 B -->
-            <ellipse cx="557" cy="250" rx="82" ry="14" fill="#8A6A4A" opacity=".13"/>
-            <rect x="482" y="158" width="152" height="88" rx="12" fill="#F8EBD9" stroke="#DFC4A6" stroke-width="1.8"/>
-            <rect x="490" y="166" width="136" height="72" rx="8" fill="#FCF4E8"/>
-            <g transform="translate(512,172)">
-              <rect x="0" y="0" width="70" height="14" rx="3" fill="#4E5B63"/>
-              <rect x="3" y="2.5" width="64" height="9" rx="1.6" fill="#7E9AA6"/>
-              <rect x="31" y="14" width="8" height="5" fill="#5F6D75"/>
-              <rect x="23" y="19" width="24" height="4" rx="2" fill="#6E7C84"/>
+            <g>
+              <g transform="translate(140,236)">
+                <rect x="-20" y="-11" width="40" height="22" rx="9" fill="#242D3C" stroke="#3B4658" stroke-width="1"/>
+                <rect x="-20" y="-11" width="40" height="5" rx="2.5" fill="#333D4E"/>
+                <rect x="-13" y="-4" width="26" height="11" rx="4" fill="#2C3546"/>
+                <circle cx="-17" cy="6" r="1.4" fill="#C9A96E" opacity=".6"/>
+                <circle cx="17" cy="6" r="1.4" fill="#C9A96E" opacity=".6"/>
+              </g>
+              <g transform="translate(216,236)">
+                <rect x="-20" y="-11" width="40" height="22" rx="9" fill="#242D3C" stroke="#3B4658" stroke-width="1"/>
+                <rect x="-20" y="-11" width="40" height="5" rx="2.5" fill="#333D4E"/>
+                <rect x="-13" y="-4" width="26" height="11" rx="4" fill="#2C3546"/>
+                <circle cx="-17" cy="6" r="1.4" fill="#C9A96E" opacity=".6"/>
+                <circle cx="17" cy="6" r="1.4" fill="#C9A96E" opacity=".6"/>
+              </g>
+              <g transform="translate(140,354)">
+                <rect x="-20" y="-11" width="40" height="22" rx="9" fill="#242D3C" stroke="#3B4658" stroke-width="1"/>
+                <rect x="-20" y="6" width="40" height="5" rx="2.5" fill="#333D4E"/>
+                <rect x="-13" y="-7" width="26" height="11" rx="4" fill="#2C3546"/>
+                <circle cx="-17" cy="-6" r="1.4" fill="#C9A96E" opacity=".6"/>
+                <circle cx="17" cy="-6" r="1.4" fill="#C9A96E" opacity=".6"/>
+              </g>
+              <g transform="translate(216,354)">
+                <rect x="-20" y="-11" width="40" height="22" rx="9" fill="#242D3C" stroke="#3B4658" stroke-width="1"/>
+                <rect x="-20" y="6" width="40" height="5" rx="2.5" fill="#333D4E"/>
+                <rect x="-13" y="-7" width="26" height="11" rx="4" fill="#2C3546"/>
+                <circle cx="-17" cy="-6" r="1.4" fill="#C9A96E" opacity=".6"/>
+                <circle cx="17" cy="-6" r="1.4" fill="#C9A96E" opacity=".6"/>
+              </g>
+              <g transform="translate(84,295)">
+                <rect x="-11" y="-19" width="22" height="38" rx="9" fill="#242D3C" stroke="#3B4658" stroke-width="1"/>
+                <rect x="-11" y="-19" width="5" height="38" rx="2.5" fill="#333D4E"/>
+                <rect x="-4" y="-12" width="11" height="24" rx="4" fill="#2C3546"/>
+              </g>
+              <g transform="translate(272,295)">
+                <rect x="-11" y="-19" width="22" height="38" rx="9" fill="#242D3C" stroke="#3B4658" stroke-width="1"/>
+                <rect x="6" y="-19" width="5" height="38" rx="2.5" fill="#333D4E"/>
+                <rect x="-7" y="-12" width="11" height="24" rx="4" fill="#2C3546"/>
+              </g>
             </g>
-            <rect x="512" y="206" width="52" height="15" rx="3" fill="#F1E4D2" stroke="#DFCBB2"/>
-            <g transform="translate(592,204)">
-              <circle cx="0" cy="0" r="6" fill="#FFFDF8" stroke="#DCC3A6"/>
-              <circle cx="0" cy="0" r="2.6" fill="#B07B54"/>
+            <!-- 펜던트 조명 3 -->
+            <g>
+              <ellipse cx="140" cy="296" rx="30" ry="34" fill="url(#glowG)" opacity=".55"/>
+              <ellipse cx="178" cy="296" rx="30" ry="34" fill="url(#glowG)" opacity=".55"/>
+              <ellipse cx="216" cy="296" rx="30" ry="34" fill="url(#glowG)" opacity=".55"/>
+              <circle cx="140" cy="272" r="5" fill="url(#brassG)"/>
+              <circle cx="178" cy="272" r="5" fill="url(#brassG)"/>
+              <circle cx="216" cy="272" r="5" fill="url(#brassG)"/>
+              <circle cx="140" cy="272" r="2" fill="#FFEBC6"/>
+              <circle cx="178" cy="272" r="2" fill="#FFEBC6"/>
+              <circle cx="216" cy="272" r="2" fill="#FFEBC6"/>
             </g>
-            <rect x="580" y="168" width="24" height="16" rx="2" fill="#FFF" stroke="#E6D5BE" transform="rotate(6 592 176)"/>
-            <ellipse cx="557" cy="268" rx="24" ry="13" fill="#C98A62" opacity=".85"/>
-            <rect x="536" y="256" width="42" height="20" rx="9" fill="#D98A63" stroke="#C6764F" stroke-width="1.3"/>
-            <ellipse cx="557" cy="264" rx="15" ry="8" fill="#E7A484"/>
+            <!-- 사이드보드 -->
+            <g>
+              <ellipse cx="196" cy="428" rx="72" ry="8" fill="#000" opacity=".32"/>
+              <rect x="130" y="396" width="132" height="28" rx="4" fill="url(#walnutG)" stroke="#C9A96E" stroke-opacity=".22"/>
+              <rect x="130" y="396" width="132" height="3" rx="1.5" fill="#E9D3AE" opacity=".2"/>
+              <rect x="134" y="422" width="5" height="7" fill="url(#brassG)" opacity=".8"/>
+              <rect x="253" y="422" width="5" height="7" fill="url(#brassG)" opacity=".8"/>
+              <circle cx="196" cy="410" r="3.4" fill="#C9A96E" opacity=".6"/>
+              <rect x="150" y="401" width="16" height="10" rx="1" fill="#F3EEE2" opacity=".85" transform="rotate(-4 158 406)"/>
+              <g transform="translate(238,382)">
+                <path d="M-7 0 h14 l-2 14 h-10 z" fill="#7A5233"/>
+                <path d="M0 -2 q-10-9-4-18 q8 5 4 18z" fill="#3E6B4C"/>
+                <path d="M0 -2 q10-10 4-19 q-8 6-4 19z" fill="#4A7A57"/>
+              </g>
+            </g>
+            <!-- 유리 파티션 -->
+            <g>
+              <rect x="328" y="120" width="10" height="330" fill="url(#glassG)"/>
+              <rect x="330" y="120" width="1.6" height="330" fill="#EAF4F8" opacity=".38"/>
+              <rect x="26" y="448" width="312" height="10" fill="url(#glassG)"/>
+              <rect x="26" y="450" width="312" height="1.6" fill="#EAF4F8" opacity=".38"/>
+              <rect x="326" y="118" width="14" height="5" fill="url(#brassG)"/>
+              <rect x="326" y="283" width="14" height="5" fill="url(#brassG)"/>
+              <rect x="326" y="446" width="14" height="5" fill="url(#brassG)"/>
+              <rect x="26" y="446" width="5" height="14" fill="url(#brassG)"/>
+              <rect x="180" y="446" width="5" height="14" fill="url(#brassG)"/>
+              <rect x="333" y="446" width="5" height="14" fill="url(#brassG)"/>
+            </g>
           </g>
 
-          <!-- 비서실장 데스크 (스폰지밥 자리) -->
+          <!-- ===== 리셉션 (좌하) ===== -->
           <g>
-            <ellipse cx="447" cy="690" rx="118" ry="16" fill="#8A6A4A" opacity=".12"/>
-            <rect x="352" y="628" width="192" height="66" rx="13" fill="#F9EBD7" stroke="#DFC4A6" stroke-width="1.8"/>
-            <rect x="360" y="636" width="176" height="50" rx="8" fill="#FDF6EA"/>
-            <g transform="translate(378,640)">
-              <rect x="0" y="0" width="62" height="12" rx="3" fill="#4E5B63"/>
-              <rect x="3" y="2.2" width="56" height="7.6" rx="1.5" fill="#7E9AA6"/>
-              <rect x="27" y="12" width="8" height="4" fill="#5F6D75"/>
-              <rect x="19" y="16" width="24" height="3.5" rx="1.8" fill="#6E7C84"/>
+            <rect x="34" y="480" width="292" height="206" rx="10" fill="#141E2E" opacity=".7"/>
+            <rect x="34" y="480" width="292" height="206" rx="10" fill="none" stroke="#C9A96E" stroke-opacity=".14"/>
+            <!-- 화분 -->
+            <g transform="translate(58,528)">
+              <ellipse cx="0" cy="30" rx="16" ry="5" fill="#000" opacity=".35"/>
+              <path d="M-11 0 h22 l-3 28 h-16 z" fill="#7A5233"/>
+              <path d="M-11 0 h22 l-.8 5 h-20.4 z" fill="#8F6039"/>
+              <path d="M0 -2 q-17-13-7-28 q13 8 7 28z" fill="#3E6B4C"/>
+              <path d="M0 -2 q17-14 6-30 q-14 10-6 30z" fill="#4A7A57"/>
+              <path d="M0 -4 q-4-20 6-27 q5 13-6 27z" fill="#356044"/>
             </g>
-            <rect x="452" y="640" width="52" height="12" rx="3" fill="#F1E4D2" stroke="#DFCBB2"/>
-            <g transform="translate(516,648)">
-              <rect x="-9" y="-7" width="18" height="14" rx="4" fill="#E9B93A"/>
-              <rect x="-5" y="-3" width="10" height="4" rx="1.5" fill="#FFFDF8" opacity=".8"/>
+            <!-- 강아지 침대 -->
+            <g transform="translate(266,536)">
+              <ellipse cx="0" cy="4" rx="40" ry="21" fill="#2C3448"/>
+              <ellipse cx="0" cy="2" rx="34" ry="16" fill="#3B4459"/>
+              <ellipse cx="0" cy="0" rx="27" ry="15" fill="#E2C29C" stroke="#CFA97F" stroke-width="1.2"/>
+              <ellipse cx="-19" cy="5" rx="12" ry="8" fill="#EBCEAB"/>
+              <circle cx="21" cy="-4" r="11" fill="#E9CDA8" stroke="#CFA97F" stroke-width="1.2"/>
+              <path d="M26 -12 q8 -4 7 5 q-3 7 -8 3z" fill="#C79F76"/>
+              <circle cx="26" cy="-2" r="1.6" fill="#6B4E36"/>
+              <circle cx="18" cy="-3" r="1.6" fill="#6B4E36"/>
+              <path d="M23 3 q3 2 5 0" stroke="#6B4E36" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <text x="-2" y="-20" font-size="6" fill="#8FA0B8" font-weight="700" text-anchor="middle">zzz</text>
             </g>
-            <rect x="452" y="660" width="44" height="18" rx="3" fill="#FFF" stroke="#E6D5BE"/>
-            <text x="474" y="673" text-anchor="middle" font-size="7" font-weight="800" fill="#B39A80" letter-spacing="1">비서실장</text>
-            <rect x="378" y="660" width="40" height="18" rx="3" fill="#FFF8EE" stroke="#E6D5BE" transform="rotate(-3 398 669)"/>
+            <!-- 현관 매트 -->
+            <rect x="112" y="664" width="140" height="22" rx="3" fill="#202B40" opacity=".85"/>
+            <rect x="112" y="664" width="140" height="22" rx="3" fill="none" stroke="#C9A96E" stroke-opacity=".3"/>
+            <rect x="118" y="669" width="128" height="12" rx="2" fill="none" stroke="#C9A96E" stroke-opacity=".16"/>
+            <rect x="120" y="690" width="124" height="10" fill="#0E1626"/>
+            <rect x="120" y="690" width="124" height="1.4" fill="#C9A96E" opacity=".45"/>
+            <path d="M182 690 V700" stroke="#C9A96E" stroke-width="1" opacity=".35"/>
+            <circle cx="174" cy="695" r="1.4" fill="#C9A96E" opacity=".6"/>
+            <circle cx="190" cy="695" r="1.4" fill="#C9A96E" opacity=".6"/>
           </g>
 
-          <!-- 업무존 러그 -->
-          <rect x="332" y="134" width="330" height="150" rx="20" fill="#EFDCC6" opacity=".55"/>
-          <rect x="344" y="146" width="306" height="126" rx="14" fill="none" stroke="#E4CBB1" stroke-width="1.4" stroke-dasharray="6 7" opacity=".9"/>
+          <!-- ===== 업무 플로어 러그 ===== -->
+          <rect x="354" y="136" width="524" height="552" rx="14" fill="#101A2B" opacity=".22"/>
+          <rect x="354" y="136" width="524" height="552" rx="14" fill="none" stroke="#C9A96E" stroke-opacity=".1"/>
 
-          <!-- 벽시계 -->
-          <g transform="translate(310,44)">
-            <circle cx="0" cy="0" r="21" fill="#FFFBF3" stroke="#D9BE9F" stroke-width="2"/>
-            <circle cx="0" cy="0" r="16.5" fill="none" stroke="#EADBC8" stroke-width="1"/>
-            <path d="M0 0 V-11" stroke="#7B6552" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M0 0 L8 4" stroke="#C08359" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="2" fill="#7B6552"/>
-          </g>
-
-          <!-- 벽면 액자 -->
-          <g transform="translate(572,18)">
-            <rect x="0" y="0" width="44" height="54" rx="4" fill="#FFFBF2" stroke="#DCC3A6" stroke-width="2"/>
-            <circle cx="15" cy="20" r="7.5" fill="#E7B98E"/>
-            <path d="M5 42 q10-14 19-5 q7 7 13-2 v9 H5 z" fill="#9FB89A"/>
-            <rect x="7" y="7" width="5" height="5" rx="1" fill="#C98A62" opacity=".7"/>
-          </g>
-          <g transform="translate(852,22)">
-            <rect x="0" y="0" width="34" height="44" rx="4" fill="#FFFBF2" stroke="#DCC3A6" stroke-width="2"/>
-            <path d="M7 32 q10-14 20 0" fill="none" stroke="#C98A62" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="17" cy="16" r="5" fill="#D9B45E"/>
-          </g>
-
-          <!-- 독서·상담 코너 -->
+          <!-- 팬던트 조명 (업무존) -->
           <g>
-            <ellipse cx="398" cy="420" rx="66" ry="36" fill="#EBDCC9" opacity=".7"/>
-            <ellipse cx="398" cy="420" rx="54" ry="26" fill="none" stroke="#E0CBB1" stroke-width="1.4" stroke-dasharray="6 6"/>
-            <ellipse cx="386" cy="430" rx="34" ry="9" fill="#8A6A4A" opacity=".12"/>
-            <rect x="356" y="388" width="54" height="42" rx="15" fill="#D7A79C" stroke="#C4907F" stroke-width="1.5"/>
-            <rect x="362" y="394" width="42" height="21" rx="9" fill="#E4BCB1"/>
-            <rect x="356" y="388" width="54" height="12" rx="6" fill="#CB9A8D" opacity=".75"/>
-            <ellipse cx="430" cy="426" rx="14" ry="13" fill="#8A6A4A" opacity=".12"/>
-            <circle cx="430" cy="422" r="13" fill="#F3E2CD" stroke="#DDBE9C" stroke-width="1.5"/>
-            <circle cx="430" cy="422" r="4.5" fill="#FFFDF8" stroke="#DCC3A6"/>
-            <g transform="translate(462,392)">
-              <ellipse cx="0" cy="32" rx="13" ry="4.5" fill="#8A6A4A" opacity=".13"/>
-              <path d="M-9 2 h18 l-3 28 h-12 z" fill="#C98A62"/>
-              <path d="M0 0 q-13-11-5-24 q10 6 5 24z" fill="#7FA383"/>
-              <path d="M0 0 q13-11 4-25 q-10 7-4 25z" fill="#8FB392"/>
+            <ellipse cx="520" cy="206" rx="92" ry="46" fill="url(#glowG)" opacity=".22"/>
+            <ellipse cx="770" cy="206" rx="92" ry="46" fill="url(#glowG)" opacity=".22"/>
+            <circle cx="520" cy="162" r="6" fill="url(#brassG)"/>
+            <circle cx="770" cy="162" r="6" fill="url(#brassG)"/>
+            <circle cx="520" cy="162" r="2.4" fill="#FFEBC6"/>
+            <circle cx="770" cy="162" r="2.4" fill="#FFEBC6"/>
+            <path d="M520 104 V156" stroke="#C9A96E" stroke-width="1" opacity=".35"/>
+            <path d="M770 104 V156" stroke="#C9A96E" stroke-width="1" opacity=".35"/>
+          </g>
+
+          <!-- ===== 라운지 (우하) ===== -->
+          <g>
+            <rect x="370" y="512" width="508" height="176" rx="12" fill="#141E2E" opacity=".46"/>
+            <rect x="370" y="512" width="508" height="176" rx="12" fill="none" stroke="#C9A96E" stroke-opacity=".1"/>
+            <!-- 화분 -->
+            <g transform="translate(396,566)">
+              <ellipse cx="0" cy="26" rx="14" ry="4" fill="#000" opacity=".35"/>
+              <path d="M-10 0 h20 l-3 25 h-14 z" fill="#7A5233"/>
+              <path d="M-10 0 h20 l-.8 4.5 h-18.4 z" fill="#8F6039"/>
+              <path d="M0 -2 q-15-12-6-25 q12 7 6 25z" fill="#3E6B4C"/>
+              <path d="M0 -2 q15-13 5-26 q-12 9-5 26z" fill="#4A7A57"/>
+            </g>
+            <!-- 안락의자 A -->
+            <g transform="translate(462,600)">
+              <ellipse cx="0" cy="32" rx="38" ry="9" fill="#000" opacity=".35"/>
+              <rect x="-34" y="-28" width="68" height="60" rx="13" fill="#242D3C" stroke="#44516A" stroke-width="1.2"/>
+              <rect x="-34" y="-28" width="68" height="16" rx="8" fill="#2E3849"/>
+              <rect x="-40" y="-6" width="9" height="30" rx="4.5" fill="#333E4F"/>
+              <rect x="31" y="-6" width="9" height="30" rx="4.5" fill="#333E4F"/>
+              <rect x="-26" y="-8" width="52" height="26" rx="7" fill="#3A4759"/>
+              <rect x="-20" y="-4" width="40" height="10" rx="4" fill="#46556A" opacity=".7"/>
+              <circle cx="-34" cy="24" r="2.2" fill="#C9A96E" opacity=".65"/>
+              <circle cx="34" cy="24" r="2.2" fill="#C9A96E" opacity=".65"/>
+            </g>
+            <!-- 안락의자 B -->
+            <g transform="translate(668,600)">
+              <ellipse cx="0" cy="32" rx="38" ry="9" fill="#000" opacity=".35"/>
+              <rect x="-34" y="-28" width="68" height="60" rx="13" fill="#242D3C" stroke="#44516A" stroke-width="1.2"/>
+              <rect x="-34" y="-28" width="68" height="16" rx="8" fill="#2E3849"/>
+              <rect x="-40" y="-6" width="9" height="30" rx="4.5" fill="#333E4F"/>
+              <rect x="31" y="-6" width="9" height="30" rx="4.5" fill="#333E4F"/>
+              <rect x="-26" y="-8" width="52" height="26" rx="7" fill="#3A4759"/>
+              <rect x="-20" y="-4" width="40" height="10" rx="4" fill="#46556A" opacity=".7"/>
+              <circle cx="-34" cy="24" r="2.2" fill="#C9A96E" opacity=".65"/>
+              <circle cx="34" cy="24" r="2.2" fill="#C9A96E" opacity=".65"/>
+            </g>
+            <!-- 커피 테이블 -->
+            <g>
+              <ellipse cx="565" cy="626" rx="30" ry="9" fill="#000" opacity=".38"/>
+              <circle cx="565" cy="610" r="28" fill="url(#marbleG)"/>
+              <circle cx="565" cy="610" r="28" fill="none" stroke="#C9A96E" stroke-opacity=".45"/>
+              <rect x="552" y="600" width="16" height="11" rx="1.5" fill="#F4EFE4" transform="rotate(-8 560 606)"/>
+              <circle cx="574" cy="610" r="4" fill="url(#brassG)"/>
+            </g>
+            <!-- 플로어 램프 -->
+            <g transform="translate(612,584)">
+              <ellipse cx="0" cy="44" rx="14" ry="5" fill="#000" opacity=".35"/>
+              <rect x="-1.3" y="-16" width="2.6" height="60" fill="url(#brassG)"/>
+              <path d="M-13 -16 h26 l-5 -13 h-16 z" fill="url(#brassG)"/>
+              <ellipse cx="0" cy="-16" rx="13" ry="4" fill="#FFE7BE"/>
+              <ellipse cx="4" cy="12" rx="44" ry="38" fill="url(#glowG)" opacity=".3"/>
+            </g>
+            <!-- 복합기 -->
+            <g transform="translate(806,560)">
+              <ellipse cx="0" cy="28" rx="30" ry="7" fill="#000" opacity=".35"/>
+              <rect x="-26" y="-14" width="52" height="40" rx="5" fill="#2B3546" stroke="#46536A" stroke-width="1.2"/>
+              <rect x="-22" y="-10" width="44" height="8" rx="3" fill="#3B4659"/>
+              <rect x="-20" y="1" width="40" height="11" rx="2.5" fill="#1F2836" stroke="#3A4657" stroke-width="1"/>
+              <rect x="-8" y="-18" width="16" height="6" rx="1.5" fill="#E6E0D2"/>
+              <rect x="-22" y="16" width="18" height="6" rx="2" fill="#39434F"/>
+              <circle cx="14" cy="19" r="2.6" fill="#C9A96E" opacity=".85"/>
+            </g>
+            <!-- 서가 (하단) -->
+            <g>
+              <rect x="686" y="640" width="186" height="46" rx="3" fill="#241408" stroke="#6B4529" stroke-width="2"/>
+              <rect x="690" y="644" width="178" height="17" fill="url(#booksB)"/>
+              <rect x="690" y="665" width="178" height="17" fill="url(#booksA)"/>
+              <rect x="688" y="661" width="182" height="4" fill="#5A3A22"/>
+              <rect x="688" y="682" width="182" height="3" fill="#C9A96E" opacity=".4"/>
             </g>
           </g>
 
-          <!-- 자는 강아지 -->
-          <g transform="translate(828,640)">
-            <ellipse cx="0" cy="16" rx="34" ry="8" fill="#8A6A4A" opacity=".12"/>
-            <ellipse cx="0" cy="0" rx="30" ry="17" fill="#E2C29C" stroke="#CFA97F" stroke-width="1.4"/>
-            <ellipse cx="-22" cy="6" rx="14" ry="9" fill="#EBCEAB"/>
-            <circle cx="24" cy="-4" r="13" fill="#E9CDA8" stroke="#CFA97F" stroke-width="1.4"/>
-            <path d="M30 -14 q9 -4 8 6 q-3 8-9 4z" fill="#C79F76"/>
-            <circle cx="30" cy="-2" r="1.8" fill="#6B4E36"/>
-            <circle cx="21" cy="-3" r="1.8" fill="#6B4E36"/>
-            <path d="M26 4 q3 2 6 0" stroke="#6B4E36" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-            <path d="M-28 -6 q-10 2 -6 10" stroke="#CFA97F" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <text x="-2" y="-22" font-size="6.5" fill="#B39A80" font-weight="700" text-anchor="middle">zzz</text>
-          </g>
+          <!-- ===== 데스크 레이어 (스크립트가 채움) ===== -->
+          <g id="deskLayer"></g>
 
-          <!-- 복합기 -->
-          <g transform="translate(288,578)">
-            <ellipse cx="0" cy="30" rx="40" ry="10" fill="#8A6A4A" opacity=".12"/>
-            <rect x="-36" y="-16" width="72" height="46" rx="8" fill="#EDE3D6" stroke="#D6C3AC" stroke-width="1.5"/>
-            <rect x="-31" y="-12" width="62" height="11" rx="4" fill="#FBF4E9"/>
-            <rect x="-31" y="4" width="62" height="15" rx="4" fill="#F5EBDB" stroke="#E2D2BB" stroke-width="1.2"/>
-            <rect x="-15" y="-23" width="30" height="9" rx="3" fill="#FFFDF8" stroke="#DCCBB4" stroke-width="1.2"/>
-            <rect x="-26" y="8" width="18" height="7" rx="2" fill="#FFFDF8" stroke="#E6D7C2"/>
-            <circle cx="24" cy="10" r="3.2" fill="#B9A48F"/>
-          </g>
-
-          <!-- 서류 -->
-          <g opacity=".9">
-            <rect x="596" y="364" width="18" height="24" rx="2" fill="#FFFAF1" stroke="#E8D9C4" transform="rotate(12 605 376)"/>
-          </g>
-
-          <rect x="0" y="0" width="900" height="700" fill="url(#vign)" pointer-events="none"/>
+          <rect x="0" y="0" width="900" height="700" fill="url(#vignG)" pointer-events="none"/>
         </svg>
 
         <div class="actors" id="actors"></div>
       </div>
 
-      <div class="office-foot">
-        <div class="legend">
-          <span><i style="background:#E9B93A"></i>비서실장</span>
-          <span><i style="background:#D97757"></i>기획·문서</span>
-          <span><i style="background:#10A37F"></i>상담·초안</span>
-          <span><i style="background:#7C6BE0"></i>자료·리서치</span>
-          <span><i style="background:#2E2E2E"></i>트렌드·공고</span>
-          <span><i style="background:#E8736B"></i>생활·쇼핑</span>
+      <!-- 전용 데스크 보드 -->
+      <div class="deskboard" id="deskboard" role="group" aria-label="전용 데스크"></div>
+
+      <!-- 직원 상세 카드 -->
+      <div class="dossier" id="dossier" aria-live="polite">
+        <div class="d-portrait" id="dPortrait"></div>
+        <div class="d-body">
+          <div class="d-head">
+            <span class="d-name" id="dName">스폰지밥</span>
+            <span class="d-role" id="dRole">비서실장 · 피클</span>
+            <span class="d-state" id="dState"><i></i><span>업무 중</span></span>
+          </div>
+          <div class="d-meta" id="dMeta">데스크 01 · 대표석</div>
+          <div class="d-now" id="dNow"></div>
+          <ul class="d-tasks" id="dTasks"></ul>
         </div>
-        <div class="foot-note">스폰지밥이 매일 갱신 · 2026-11-15 09:47</div>
+      </div>
+
+      <div class="office-foot">
+        <div class="foot-note">2026-12-16 기준 · 스폰지밥이 매일 갱신합니다</div>
       </div>
     </section>
 
-    <!-- ============ 사이드바 ============ -->
+    </div>
+
+    <!-- ==================== 사이드바 ==================== -->
     <aside class="side" aria-label="AI 사무실 본부 대시보드">
       <div class="side-head">
         <div class="side-title">
           <div>
-            <h2>🏢 AI 사무실 본부</h2>
-            <p><b>Dora</b> (한승미) · 11월 15일 (일)</p>
+            <div class="overline">Today · 12.16 (수)</div>
+            <h2>AI 사무실 본부</h2>
+            <p><b>한승미</b> Dora · 로펌 리뉴얼 완료</p>
           </div>
           <div class="badge"><span class="pulse"></span>가동 중</div>
         </div>
         <div class="stats">
-          <div class="stat wait"><b>6<i>건</i></b><span>진행 대기</span></div>
+          <div class="stat"><b>6<i>석</i></b><span>전용 데스크</span></div>
+          <div class="stat"><b>6<i>명</i></b><span>AI 팀</span></div>
+          <div class="stat wait"><b>5<i>건</i></b><span>대기 일감</span></div>
           <div class="stat auto"><b>7<i>건</i></b><span>자동화 가동</span></div>
         </div>
       </div>
 
       <div class="card" style="overflow:hidden">
-        <div class="tabs" role="tablist" aria-label="대시보드 탭" style="margin:12px 12px 0">
+        <div class="tabs" role="tablist" aria-label="대시보드 탭">
           <button role="tab" id="tab-office" aria-controls="panel-office" aria-selected="true">오피스 현황</button>
-          <button role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false">AI 팀 &amp; 노션</button>
+          <button role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false">AI 팀 · 노션</button>
         </div>
 
-        <!-- 오피스 현황 -->
         <div class="panel" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
           <section>
-            <h3 class="sec-h">오늘 · 11/15 (일) <span class="rule"></span><span class="chip">2건 겹침</span></h3>
-            <div class="ev today">
-              <div class="t">10:00<br>18:00</div>
-              <div class="body">
-                <div class="ti">UIPA기업교육(종하)</div>
-                <div class="meta"><span class="tag edu">교육</span>울산 · 종하</div>
-              </div>
-            </div>
-            <div class="ev today">
+            <h3 class="sec-h">오늘 · 12/16 (수) <span class="rule"></span><span class="chip-tag">일정 없음</span></h3>
+            <div class="ev">
               <div class="t all">종일</div>
               <div class="body">
-                <div class="ti">한국교육공학회 추계학술발표</div>
-                <div class="meta"><span class="tag acad">학회</span>발표</div>
+                <div class="ti">캘린더 일정 없음 — 사무실 정비</div>
+                <div class="meta"><span class="tag">사무실</span>로펌 리뉴얼 · 데스크 정리</div>
+              </div>
+            </div>
+            <div class="ev">
+              <div class="t">08:00</div>
+              <div class="body">
+                <div class="ti">Dora 일간 신문 제5호 발행</div>
+                <div class="meta"><span class="tag auto">자동</span>PDF · PNG 전달 완료</div>
               </div>
             </div>
           </section>
 
           <section>
-            <h3 class="sec-h">내일 · 11/16 (월) <span class="rule"></span></h3>
+            <h3 class="sec-h">내일 · 12/17 (목) <span class="rule"></span><span class="chip-tag hot">2건</span></h3>
             <div class="ev">
-              <div class="t">09:30</div>
+              <div class="t">10:00</div>
               <div class="body">
-                <div class="ti">자연드림 탈퇴 전화</div>
-                <div class="meta"><span class="tag">전화</span>조합 탈퇴</div>
+                <div class="ti">울산대 SW중심대학사업단 MOU</div>
+                <div class="meta"><span class="tag edu">협약</span>10:00 – 11:00</div>
               </div>
             </div>
             <div class="ev">
               <div class="t">14:00</div>
               <div class="body">
-                <div class="ti">앵커사업단 미팅</div>
-                <div class="meta"><span class="tag">미팅</span>EdgeCam 용역</div>
+                <div class="ti">EdgeCam — 현대자동차 방문</div>
+                <div class="meta"><span class="tag edge">EdgeCam</span>질문지 · 체크리스트 지참</div>
               </div>
             </div>
           </section>
 
           <section>
-            <h3 class="sec-h">대기 중인 일감 <span class="rule"></span><em>6건</em></h3>
-            <div class="task"><span class="box"></span><div><div class="ti">EdgeCam 계약 서류 회신</div><div class="when">앵커사업단 · 회신 대기</div></div></div>
-            <div class="task"><span class="box"></span><div><div class="ti">자연드림 탈퇴 전화</div><div class="when">11/16 (월) 09:30</div></div></div>
-            <div class="task"><span class="box"></span><div><div class="ti">실손보험 청구</div><div class="when">12/1 (화) 09:30</div></div></div>
-            <div class="task"><span class="box"></span><div><div class="ti">휴면보험금 177만 원 입금 확인</div><div class="when">입금 대기</div></div></div>
-            <div class="task"><span class="box"></span><div><div class="ti">UIPA 종하 교육 증빙 정리</div><div class="when">교육 종료 후</div></div></div>
-            <div class="task"><span class="box"></span><div><div class="ti">노션 본부 페이지 정리</div><div class="when">연동 완료 · 정리 중</div></div></div>
+            <h3 class="sec-h">이어지는 일정 <span class="rule"></span></h3>
+            <div class="ev">
+              <div class="t all">12/18<br>금</div>
+              <div class="body">
+                <div class="ti">미채 서류마감</div>
+                <div class="meta"><span class="tag warn">마감</span>종일</div>
+              </div>
+            </div>
+            <div class="ev">
+              <div class="t all">12/19<br>토</div>
+              <div class="body">
+                <div class="ti">과학경진대회 사전설명회</div>
+                <div class="meta"><span class="tag">13:00</span>울산교육연구정보원 4층 박상진홀</div>
+              </div>
+            </div>
+            <div class="ev">
+              <div class="t all">12/28</div>
+              <div class="body">
+                <div class="ti">엣지캠 중간보고</div>
+                <div class="meta"><span class="tag edge">EdgeCam</span>중간보고 자료 준비</div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="sec-h">대기 중인 일감 <span class="rule"></span><em>5건</em></h3>
+            <div class="task"><span class="box"></span><div><div class="ti">EdgeCam WP01 수정본 검토</div><div class="when">클로드 · 12/14 올라온 수정본</div></div></div>
+            <div class="task"><span class="box"></span><div><div class="ti">현대차 방문 질문지 마감</div><div class="when">챗지피티 · 12/17 14:00</div></div></div>
+            <div class="task"><span class="box"></span><div><div class="ti">미채 서류마감</div><div class="when">스폰지밥 · 12/18 (금)</div></div></div>
+            <div class="task"><span class="box"></span><div><div class="ti">엣지캠 중간보고 자료</div><div class="when">클로드 · 12/28</div></div></div>
+            <div class="task"><span class="box"></span><div><div class="ti">노션 교육사업 보드 정리</div><div class="when">제미나이 · 상시</div></div></div>
           </section>
 
           <section>
             <h3 class="sec-h">가동 중인 자동화 <span class="rule"></span><em>7건</em></h3>
-            <div class="auto-row"><span class="ic">☀️</span><span class="ti">아침 브리핑</span><span class="tm">07:59</span></div>
-            <div class="auto-row"><span class="ic">🧴</span><span class="ti">태초수 세일 체크</span><span class="tm">10:00</span></div>
-            <div class="auto-row"><span class="ic">🧪</span><span class="ti">성분에디터 세일 체크</span><span class="tm">10:30</span></div>
-            <div class="auto-row"><span class="ic">🎓</span><span class="ti">AI학과 공고 (울산·부산)</span><span class="tm">월·목 11:30</span></div>
-            <div class="auto-row"><span class="ic">🎤</span><span class="ti">김경일·김상균 강연 알림</span><span class="tm">매월 1일</span></div>
-            <div class="auto-row"><span class="ic">📞</span><span class="ti">자연드림 탈퇴 전화</span><span class="tm">11/16 09:30</span></div>
-            <div class="auto-row"><span class="ic">🏥</span><span class="ti">실손보험 청구</span><span class="tm">12/1 09:30</span></div>
+            <div class="auto-grid-2">
+              <div class="auto-item"><span class="ic">☀️</span><span class="tx"><b>아침 브리핑</b><em>07:59 매일</em></span></div>
+              <div class="auto-item"><span class="ic">📰</span><span class="tx"><b>일간 신문</b><em>08:00 매일</em></span></div>
+              <div class="auto-item"><span class="ic">💧</span><span class="tx"><b>태초수 할인</b><em>10:00 매일</em></span></div>
+              <div class="auto-item"><span class="ic">🧴</span><span class="tx"><b>성분에디터</b><em>10:30 매일</em></span></div>
+              <div class="auto-item"><span class="ic">🎓</span><span class="tx"><b>AI학과 공고</b><em>월·목 11:30</em></span></div>
+              <div class="auto-item"><span class="ic">🎤</span><span class="tx"><b>강연 공고</b><em>매월 1일</em></span></div>
+              <div class="auto-item"><span class="ic">💓</span><span class="tx"><b>하트비트</b><em>수시</em></span></div>
+            </div>
           </section>
         </div>
 
-        <!-- AI 팀 & 노션 -->
         <div class="panel" id="panel-team" role="tabpanel" aria-labelledby="tab-team" hidden>
           <section>
-            <h3 class="sec-h">AI 팀 6명 <span class="rule"></span><em>부서별 역할</em></h3>
+            <h3 class="sec-h">AI 팀 6명 <span class="rule"></span><em>데스크 배정</em></h3>
 
             <div class="team">
-              <div class="av" style="background:linear-gradient(160deg,#F5CF54,#E0A81F)">스</div>
+              <div class="av" style="background:linear-gradient(160deg,#F5CF54,#DFA51C)">스</div>
               <div>
                 <div class="nm">스폰지밥 <span class="rl">비서실장 · 피클</span></div>
                 <div class="ds">브리핑·일정·실행 총괄. 노션 본부를 읽고 다음 할 일을 이어갑니다.</div>
+                <div class="dk">DESK 01 · 대표석 · 리셉션</div>
               </div>
             </div>
             <div class="team">
@@ -795,13 +1031,15 @@
               <div>
                 <div class="nm">클로드 <span class="rl">기획 · 문서팀장</span></div>
                 <div class="ds">계약·용역 서류와 교안 기획. 초안을 다듬어 노션에 올립니다.</div>
+                <div class="dk">DESK 02 · 기획 문서실</div>
               </div>
             </div>
             <div class="team">
               <div class="av" style="background:linear-gradient(160deg,#1FB593,#0E8F6D)">챗</div>
               <div>
                 <div class="nm">챗지피티 <span class="rl">상담 · 초안팀</span></div>
-                <div class="ds">수업 아이디어와 상담 응대 초안을 빠르게 만들어 둡니다.</div>
+                <div class="ds">인터뷰 문항과 상담 응대 초안을 빠르게 만들어 둡니다.</div>
+                <div class="dk">DESK 03 · 상담 초안실</div>
               </div>
             </div>
             <div class="team">
@@ -809,6 +1047,7 @@
               <div>
                 <div class="nm">제미나이 <span class="rl">자료 · 리서치</span></div>
                 <div class="ds">자료 조사와 수업 자료 확인. 근거 링크를 함께 정리합니다.</div>
+                <div class="dk">DESK 04 · 자료 리서치실</div>
               </div>
             </div>
             <div class="team">
@@ -816,21 +1055,29 @@
               <div>
                 <div class="nm">그록 <span class="rl">트렌드 · 공고팀</span></div>
                 <div class="ds">채용·강의 공고와 트렌드를 월·목에 모아 알려드립니다.</div>
+                <div class="dk">DESK 05 · 공고 트렌드실</div>
               </div>
             </div>
             <div class="team">
               <div class="av" style="background:linear-gradient(160deg,#F08A82,#D9564D)">알</div>
               <div>
                 <div class="nm">알림봇 <span class="rl">생활 · 쇼핑팀</span></div>
-                <div class="ds">세일·가격과 보험·금융 일정을 매일 확인해 알려드립니다.</div>
+                <div class="ds">신문 발행과 세일·가격, 보험·금융 일정을 매일 확인해 알려드립니다.</div>
+                <div class="dk">DESK 06 · 생활 알림실</div>
               </div>
             </div>
           </section>
 
-          <a class="notion-link" href="https://app.notion.com/p/AI-41921550493e803ba4dcc8f873a29aa3" target="_blank" rel="noopener">
-            <span class="l"><span class="n">N</span><span><b>노션 본부 바로가기</b><small>AI 사무실 · 업무 보드</small></span></span>
-            <span class="arrow">↗</span>
-          </a>
+          <div class="links">
+            <a class="link-row" href="https://app.notion.com/p/AI-41921550493e803ba4dcc8f873a29aa3" target="_blank" rel="noopener">
+              <span class="l"><span class="ico">N</span><span><b>노션 본부 바로가기</b><small>AI 사무실 · 업무 보드</small></span></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="link-row" href="meeting.html">
+              <span class="l"><span class="ico">🐕</span><span><b>피클 회의실</b><small>두부 실장이 있는 시바 회의실</small></span></span>
+              <span class="arrow">↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -847,7 +1094,7 @@
   var FIG = {
     spongebob:
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+
-        '<ellipse cx="50" cy="92" rx="27" ry="6" fill="#6B4A2E" opacity=".16"/>'+
+        '<ellipse cx="50" cy="92" rx="27" ry="6" fill="#000" opacity=".25"/>'+
         '<path d="M72 22 H32 V74 H72" fill="none" stroke="#EFC23C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'+
         '<path d="M72 22 H32 V74 H72" fill="none" stroke="#E0AE24" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".28" stroke-dasharray="2 12"/>'+
         '<circle cx="33" cy="38" r="2.4" fill="#D8A31C" opacity=".7"/>'+
@@ -868,7 +1115,7 @@
       '</svg>',
     claude:
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+
-        '<ellipse cx="50" cy="92" rx="24" ry="5.5" fill="#6B4A2E" opacity=".16"/>'+
+        '<ellipse cx="50" cy="92" rx="24" ry="5.5" fill="#000" opacity=".25"/>'+
         '<g stroke="#D97757" stroke-width="7" stroke-linecap="round">'+
           '<path d="M50 12 v9"/><path d="M50 79 v9"/><path d="M19 45 h9"/><path d="M72 45 h9"/>'+
           '<path d="M28 23 l6.4 6.4"/><path d="M65.6 60.6 l6.4 6.4"/>'+
@@ -884,7 +1131,7 @@
       '</svg>',
     gpt:
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+
-        '<ellipse cx="50" cy="92" rx="24" ry="5.5" fill="#6B4A2E" opacity=".16"/>'+
+        '<ellipse cx="50" cy="92" rx="24" ry="5.5" fill="#000" opacity=".25"/>'+
         '<path d="M50 16 L78 32 V64 L50 80 L22 64 V32 Z" fill="#16A486" stroke="#0E8B72" stroke-width="1.6" stroke-linejoin="round"/>'+
         '<path d="M50 16 L78 32 V64 L50 80 Z" fill="#0F9379" opacity=".45"/>'+
         '<circle cx="42" cy="46" r="3.8" fill="#fff"/>'+
@@ -898,7 +1145,7 @@
         '<defs><linearGradient id="gemG" x1="0" y1="0" x2="1" y2="1">'+
           '<stop offset="0" stop-color="#5B8DEF"/><stop offset=".55" stop-color="#7C6BE0"/><stop offset="1" stop-color="#A855F7"/>'+
         '</linearGradient></defs>'+
-        '<ellipse cx="50" cy="92" rx="22" ry="5.5" fill="#6B4A2E" opacity=".16"/>'+
+        '<ellipse cx="50" cy="92" rx="22" ry="5.5" fill="#000" opacity=".25"/>'+
         '<path d="M50 12 C54.5 34.5 65.5 45.5 88 50 C65.5 54.5 54.5 65.5 50 88 C45.5 65.5 34.5 54.5 12 50 C34.5 45.5 45.5 34.5 50 12 Z" fill="url(#gemG)"/>'+
         '<circle cx="43" cy="47" r="3.2" fill="#fff"/>'+
         '<circle cx="57" cy="47" r="3.2" fill="#fff"/>'+
@@ -906,19 +1153,19 @@
       '</svg>',
     grok:
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+
-        '<ellipse cx="50" cy="92" rx="24" ry="5.5" fill="#6B4A2E" opacity=".16"/>'+
-        '<rect x="24" y="26" width="52" height="56" rx="18" fill="#2A2A2A" stroke="#111" stroke-width="1.6"/>'+
-        '<path d="M50 26 v-9" stroke="#2A2A2A" stroke-width="3.4" stroke-linecap="round"/>'+
+        '<ellipse cx="50" cy="92" rx="24" ry="5.5" fill="#000" opacity=".25"/>'+
+        '<rect x="24" y="26" width="52" height="56" rx="18" fill="#33343C" stroke="#8A8F9C" stroke-width="1.6"/>'+
+        '<path d="M50 26 v-9" stroke="#33343C" stroke-width="3.4" stroke-linecap="round"/>'+
         '<circle cx="50" cy="15" r="4.4" fill="#E8B45E"/>'+
         '<path d="M35 47 l10 4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>'+
         '<path d="M65 47 l-10 4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>'+
-        '<path d="M43 63 q7 5 14 0" stroke="#8C8C8C" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+        '<path d="M43 63 q7 5 14 0" stroke="#C9CDD6" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
         '<circle cx="40" cy="47" r="3.6" fill="#fff"/>'+
         '<circle cx="60" cy="47" r="3.6" fill="#fff"/>'+
       '</svg>',
     alert:
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+
-        '<ellipse cx="50" cy="92" rx="23" ry="5.5" fill="#6B4A2E" opacity=".16"/>'+
+        '<ellipse cx="50" cy="92" rx="23" ry="5.5" fill="#000" opacity=".25"/>'+
         '<path d="M50 26 v-9" stroke="#D9564D" stroke-width="3.2" stroke-linecap="round"/>'+
         '<circle cx="50" cy="14" r="4.6" fill="#F0A23F"/>'+
         '<rect x="26" y="26" width="48" height="42" rx="15" fill="#EE8279" stroke="#DB6459" stroke-width="1.6"/>'+
@@ -931,132 +1178,297 @@
       '</svg>'
   };
 
-  var ACTORS = [
+  /* 데스크 좌표 (SVG 900x700 기준) */
+  var STAFF = [
     {
       id:"spongebob", name:"스폰지밥", role:"비서실장 · 피클", color:"#E9B93A",
-      x:49.7, y:86.6,
-      status:["오늘 10시 UIPA 종하 교육!","내일 09:30 자연드림 전화 대기"],
-      detail:["오늘 10:00~18:00 UIPA기업교육(종하)","내일 09:30 자연드림 탈퇴 전화","브리핑·일정·실행 총괄"]
+      state:"업무 중", stateColor:"#6FCF97",
+      deskNo:"DESK 01", deskName:"대표석 · 리셉션",
+      x:181, y:592, w:242, h:72, main:true,
+      ax:20.1, ay:84.6,
+      status:["12/17 MOU·현대차 일정 최종 점검","내일 10:00 울산대 MOU 준비"],
+      now:"12/17 10:00 울산대SW중심대학사업단 MOU와 14:00 현대자동차 방문을 한 동선으로 묶어 준비 중입니다.",
+      tasks:["브리핑·일정·실행 총괄","12/17 10:00 울산대SW중심대학사업단 MOU","12/17 14:00 EdgeCam-현대자동차 방문","Dora 일간 신문 08:00 발행 점검","미채 서류마감 12/18 추적"]
     },
     {
-      id:"claude", name:"클로드", role:"기획·문서팀장", color:"#D97757",
-      x:47.4, y:44.0, below:true,
-      status:["EdgeCam 계약 서류 대기 중","노션 본부 연동 완료"],
-      detail:["EdgeCam 용역 착수계·계약 서류 회신 대기","노션 'AI 사무실' 페이지 연동 완료"]
+      id:"claude", name:"클로드", role:"기획 · 문서팀장", color:"#D97757",
+      state:"검토 대기", stateColor:"#8FB3E6",
+      deskNo:"DESK 02", deskName:"기획 문서실",
+      x:392, y:230, w:152, h:64,
+      ax:52.0, ay:33.1,
+      status:["EdgeCam WP01 수정본 검토 대기","중간보고(12/28) 목차 잡는 중"],
+      now:"12/14 올라온 WP01 수정본(약 9,800자)을 읽고 중간보고 목차에 반영할 부분을 정리하고 있습니다.",
+      tasks:["EdgeCam 용역 산출물 문서","WP01 · WP04 · WP05 초안 대조","중간보고(12/28) 자료 구성","MOU·계약 서류 초안"]
     },
     {
-      id:"gpt", name:"챗지피티", role:"상담·초안팀", color:"#10A37F",
-      x:14.4, y:64.0,
-      status:["수업 아이디어·초안 준비 중"],
-      detail:["UIPA 종하 교육 교안 아이디어 정리","상담 응대 문구 초안 작성"]
+      id:"gpt", name:"챗지피티", role:"상담 · 초안팀", color:"#10A37F",
+      state:"작업 중", stateColor:"#6FCF97",
+      deskNo:"DESK 03", deskName:"상담 초안실",
+      x:560, y:230, w:152, h:64,
+      ax:70.7, ay:33.1,
+      status:["현대차 방문 질문지 다듬는 중","교수·기업용 인터뷰 문항 정리"],
+      now:"12/17 현대자동차 방문에 쓸 실무자용 질문 8문항과 현장 체크리스트를 다듬는 중입니다.",
+      tasks:["인터뷰 질문지 · 현장 체크리스트","상담 응대 문구 초안","수업 아이디어 초안"]
     },
     {
-      id:"gemini", name:"제미나이", role:"자료·리서치", color:"#7C6BE0",
-      x:65.3, y:44.0, below:true,
-      status:["호계중 별자리 가이드 확인"],
-      detail:["호계중 별자리 수업 자료 확인","자료 조사·출처 정리"]
+      id:"gemini", name:"제미나이", role:"자료 · 리서치", color:"#7C6BE0",
+      state:"조사 중", stateColor:"#6FCF97",
+      deskNo:"DESK 04", deskName:"자료 리서치실",
+      x:728, y:230, w:152, h:64,
+      ax:89.3, ay:33.1,
+      status:["EdgeCam 사례·근거 자료 수집","국내외 산학연 모델 정리"],
+      now:"중간보고에 넣을 국내외 산학연 교육모델 사례와 근거 링크를 모으고 있습니다.",
+      tasks:["자료 조사 · 출처 정리","중간보고 근거 자료","수업 자료 확인"]
     },
     {
-      id:"grok", name:"그록", role:"트렌드·공고팀", color:"#2E2E2E",
-      x:78.0, y:48.6,
-      status:["울산·부산 AI학과 공고 월/목 체크"],
-      detail:["울산·부산 대학 AI학과 공고 (월·목)","채용·강의 공고 수집"]
+      id:"grok", name:"그록", role:"트렌드 · 공고팀", color:"#8A8F9C",
+      state:"대기", stateColor:"#E3A75B",
+      deskNo:"DESK 05", deskName:"공고 트렌드실",
+      x:476, y:430, w:152, h:64,
+      ax:61.3, ay:61.7,
+      status:["월·목 11:30 AI학과 공고 체크","이번 주 신규 공고 대기"],
+      now:"울산·부산 AI 관련 강사·겸임 공고를 월·목 11:30에 확인해 정리합니다.",
+      tasks:["강사·겸임 공고 (월·목 11:30)","트렌드 브리핑","강연·임용 공고 수집"]
     },
     {
-      id:"alert", name:"알림봇", role:"생활·쇼핑팀", color:"#E8736B",
-      x:77.0, y:86.6,
-      status:["태초수·성분에디터 매일 세일 체크","휴면보험금 177만 원 입금 대기"],
-      detail:["태초수 10:00 · 성분에디터 10:30 세일 체크","휴면보험금 177만 원 입금 확인 중"]
+      id:"alert", name:"알림봇", role:"생활 · 쇼핑팀", color:"#E8736B",
+      state:"가동 중", stateColor:"#6FCF97",
+      deskNo:"DESK 06", deskName:"생활 알림실",
+      x:644, y:430, w:152, h:64,
+      ax:80.0, ay:61.7,
+      status:["태초수 10:00 · 성분에디터 10:30","Dora 신문 08:00 발행 완료"],
+      now:"매일 08:00 신문 발행, 10:00·10:30 세일 체크, 보험·구독 일정을 챙겨 알려드립니다.",
+      tasks:["Dora 일간 신문 08:00 발행","태초수 10:00 · 성분에디터 10:30","보험 · 구독 일정 알림","배송 · 가격 추적"]
     }
   ];
 
-  var actorsEl = document.getElementById("actors");
-  var officeEl = document.getElementById("office");
-  var mqMobile = window.matchMedia("(max-width: 640px)");
+  /* ---------- 데스크 SVG 생성 ---------- */
+  function stationSVG(s){
+    var w = s.w, h = s.h, cx = w/2, o = "";
+    o += '<g class="station' + (s.main ? ' main' : '') + '" data-id="' + s.id + '" transform="translate(' + s.x + ',' + s.y + ')" role="button" tabindex="0" aria-label="' + s.name + ' ' + s.deskName + ' 데스크 보기">';
 
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+    /* 선택 링 */
+    o += '<rect class="ring" x="-4" y="-5" width="' + (w+8) + '" height="' + (h+10) + '" rx="9" fill="none" stroke="#E7CE9C" stroke-width="1.2"/>';
+    o += '<rect class="ring" x="-9" y="-10" width="' + (w+18) + '" height="' + (h+20) + '" rx="13" fill="none" stroke="#C9A96E" stroke-width="3" opacity=".13"/>';
 
-  ACTORS.forEach(function(a){
-    var el = document.createElement("div");
-    el.className = "actor" + (a.below ? " below" : "") + (a.x < 26 ? " edge-left" : (a.x > 74 ? " edge-right" : ""));
-    el.dataset.id = a.id;
-    el.style.setProperty("--x", a.x);
-    el.style.setProperty("--y", a.y);
-    el.style.setProperty("--c", a.color);
-    el.setAttribute("role","button");
-    el.setAttribute("tabindex","0");
-    el.setAttribute("aria-label", a.name + " " + a.role + " 업무 보기");
+    /* 그림자 */
+    o += '<ellipse cx="' + cx + '" cy="' + (h+9) + '" rx="' + (w*0.5) + '" ry="9" fill="#000" opacity=".4"/>';
 
-    el.innerHTML =
-      '<div class="bubble">'+
-        '<div class="b-head"><span class="b-dot"></span><span class="b-name">'+esc(a.name)+'</span><span class="b-role">'+esc(a.role)+'</span></div>'+
-        '<span class="b-text">'+esc(a.status[0])+'</span>'+
-        '<div class="b-more"><ul>'+a.detail.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")+'</ul></div>'+
-      '</div>'+
-      '<span class="dot"></span>'+
-      '<div class="fig">'+FIG[a.id]+'</div>';
-
-    function activate(force){
-      var on = el.classList.contains("active");
-      document.querySelectorAll(".actor.active").forEach(function(n){ n.classList.remove("active"); });
-      document.querySelectorAll(".actor.peek").forEach(function(n){ n.classList.remove("peek"); });
-      officeEl.classList.remove("has-active");
-      if(force || !on){
-        el.classList.add("active");
-        officeEl.classList.add("has-active");
-        var t = el.querySelector(".b-text");
-        t.textContent = a.status[0];
-      } else if(mqMobile.matches){
-        el.classList.add("peek");
-      }
+    if(!s.main){
+      /* 의자 등받이 (캐릭터 뒤에 놓인 다크 레더 의자) */
+      o += '<rect x="' + (cx-37) + '" y="-22" width="74" height="15" rx="7" fill="#1B212B" stroke="#333C49" stroke-width="1"/>';
+      o += '<rect x="' + (cx-37) + '" y="-22" width="74" height="3.4" rx="1.7" fill="#2A323D"/>';
+      o += '<circle cx="' + (cx-34) + '" cy="-14" r="1.5" fill="#C9A96E" opacity=".6"/>';
+      o += '<circle cx="' + (cx+34) + '" cy="-14" r="1.5" fill="#C9A96E" opacity=".6"/>';
+    } else {
+      o += '<rect x="' + (cx-50) + '" y="-24" width="100" height="16" rx="7" fill="#1B212B" stroke="#333C49" stroke-width="1"/>';
+      o += '<rect x="' + (cx-50) + '" y="-24" width="100" height="3.6" rx="1.8" fill="#2A323D"/>';
+      o += '<circle cx="' + (cx-46) + '" cy="-15" r="1.7" fill="#C9A96E" opacity=".7"/>';
+      o += '<circle cx="' + (cx+46) + '" cy="-15" r="1.7" fill="#C9A96E" opacity=".7"/>';
     }
-    el.addEventListener("click", function(){ activate(false); });
+
+    /* 상판 */
+    o += '<rect class="desk-top" x="0" y="0" width="' + w + '" height="' + h + '" rx="6" fill="' + (s.main ? 'url(#marbleG)' : 'url(#walnutG)') + '"/>';
+    o += '<rect x="0" y="0" width="' + w + '" height="4" rx="2" fill="#E9D3AE" opacity="' + (s.main ? '.5' : '.16') + '"/>';
+    if(s.main){
+      o += '<g stroke="#B3A791" stroke-width=".8" fill="none" opacity=".4">'+
+             '<path d="M14 44 q40 -26 84 -8 t70 4"/>'+
+             '<path d="M40 62 q44 -18 80 -2"/>'+
+             '<path d="M156 12 q22 18 12 42"/>'+
+           '</g>';
+      o += '<rect x="5" y="5" width="' + (w-10) + '" height="' + (h-10) + '" rx="4" fill="none" stroke="#C9A96E" stroke-opacity=".45"/>';
+    } else {
+      o += '<rect x="6" y="5" width="' + (w-12) + '" height="' + (h-9) + '" rx="4" fill="none" stroke="#C9A96E" stroke-opacity=".2"/>';
+    }
+    /* 앞면 엣지 */
+    o += '<rect x="0" y="' + (h-8) + '" width="' + w + '" height="8" rx="3" fill="url(#mahogG)"/>';
+    o += '<rect x="0" y="' + (h-8) + '" width="' + w + '" height="1.2" fill="#C9A96E" opacity=".4"/>';
+
+    /* 모니터 */
+    var mw = s.main ? 74 : 60;
+    o += '<rect x="' + (cx-mw/2) + '" y="6" width="' + mw + '" height="5" rx="2" fill="#0B1320" stroke="#7A6238" stroke-width=".8"/>';
+    o += '<rect x="' + (cx-mw/2) + '" y="10" width="' + mw + '" height="' + (s.main ? 20 : 17) + '" rx="1.6" fill="url(#screenG)"/>';
+    o += '<g fill="' + s.color + '" opacity=".7">'+
+           '<rect x="' + (cx-mw/2+5) + '" y="15" width="' + (mw*0.42) + '" height="1.5" rx=".7"/>'+
+           '<rect x="' + (cx-mw/2+5) + '" y="19" width="' + (mw*0.62) + '" height="1.5" rx=".7"/>'+
+           '<rect x="' + (cx-mw/2+5) + '" y="23" width="' + (mw*0.3) + '" height="1.5" rx=".7"/>'+
+         '</g>';
+    o += '<rect x="' + (cx-8) + '" y="' + (s.main ? 30 : 27) + '" width="16" height="3.6" rx="1" fill="#39434F"/>';
+    o += '<rect x="' + (cx-14) + '" y="' + (s.main ? 33 : 30) + '" width="28" height="2.6" rx="1.3" fill="#4C5663"/>';
+
+    /* 장서 패드 · 키보드 */
+    o += '<rect x="' + (cx-27) + '" y="36" width="54" height="16" rx="2.2" fill="#1D2C25" opacity=".8"/>';
+    o += '<rect x="' + (cx-27) + '" y="36" width="54" height="16" rx="2.2" fill="none" stroke="#3C5A48" stroke-opacity=".5"/>';
+    o += '<rect x="' + (cx-16) + '" y="39" width="32" height="9" rx="1.6" fill="#232C3B" stroke="#3A4553" stroke-width=".8"/>';
+    o += '<g stroke="#4A5566" stroke-width=".7" opacity=".8"><path d="M' + (cx-12) + ' 42.5 H' + (cx+12) + '"/><path d="M' + (cx-12) + ' 45 H' + (cx+12) + '"/></g>';
+    o += '<ellipse cx="' + (cx+24) + '" cy="44" rx="3.4" ry="4.4" fill="#2A3440" stroke="#3E4956" stroke-width=".7"/>';
+
+    /* 스탠드 조명 (좌) */
+    var lx = s.main ? 30 : 26;
+    o += '<ellipse cx="' + lx + '" cy="50" rx="8" ry="2.6" fill="#000" opacity=".3"/>';
+    o += '<rect x="' + (lx-1) + '" y="36" width="2" height="14" fill="url(#brassG)"/>';
+    o += '<path d="M' + (lx-7) + ' 36 h14 l-4 -9 h-6 z" fill="url(#brassG)"/>';
+    o += '<ellipse cx="' + lx + '" cy="36" rx="6.5" ry="2" fill="#FFE7BE"/>';
+    o += '<ellipse cx="' + (lx+4) + '" cy="44" rx="20" ry="14" fill="url(#glowG)" opacity=".5"/>';
+
+    /* 서류 · 머그 */
+    o += '<rect x="' + (s.main ? 66 : 12) + '" y="' + (h-20) + '" width="20" height="12" rx="1" fill="#F3EEE2" opacity=".92" transform="rotate(-5 ' + ((s.main?74:22)) + ' ' + (h-14) + ')"/>';
+    o += '<rect x="' + (w-26) + '" y="' + (h-18) + '" width="4.6" height="4.6" rx="1" fill="#C9A96E" opacity=".85"/>';
+
+    /* 명패 */
+    var pw = s.main ? 84 : 54, ph = s.main ? 13 : 10;
+    var px = cx - pw/2, py = h - ph - 4;
+    o += '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="1.6" fill="url(#brassG)"/>';
+    o += '<rect x="' + (px+1) + '" y="' + (py+1) + '" width="' + (pw-2) + '" height="' + (ph-2) + '" rx="1" fill="#C09A5C" opacity=".45"/>';
+    o += '<text x="' + cx + '" y="' + (py + ph - 3.2) + '" text-anchor="middle" font-size="' + (s.main ? 7 : 5.4) + '" font-weight="700" fill="#241A0E" letter-spacing=".3">' + s.name + '</text>';
+    /* 상태 표시등 */
+    o += '<circle cx="' + (px + pw + 5) + '" cy="' + (py + ph/2) + '" r="2.4" fill="' + s.stateColor + '"/>';
+    o += '<circle cx="' + (px + pw + 5) + '" cy="' + (py + ph/2) + '" r="5" fill="' + s.stateColor + '" opacity=".22"/>';
+
+    o += '</g>';
+    return o;
+  }
+
+  function injectSVG(target, markup){
+    var doc = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">' + markup + '</svg>', 'image/svg+xml');
+    if(!doc || !doc.documentElement) return;
+    var frag = document.importNode(doc.documentElement, true);
+    while(frag.firstChild){ target.appendChild(frag.firstChild); }
+  }
+
+  var officeEl = document.getElementById("office");
+  var actorsEl = document.getElementById("actors");
+  var deskLayer = document.getElementById("deskLayer");
+
+  injectSVG(deskLayer, STAFF.map(stationSVG).join(""));
+
+  /* ---------- 캐릭터 ---------- */
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  STAFF.forEach(function(s){
+    var el = document.createElement("div");
+    el.className = "actor" + (s.ax < 26 ? " edge-left" : (s.ax > 76 ? " edge-right" : ""));
+    el.dataset.id = s.id;
+    el.style.setProperty("--x", s.ax);
+    el.style.setProperty("--y", s.ay);
+    el.style.setProperty("--c", s.color);
+    el.style.setProperty("--sc", s.stateColor);
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", s.name + " " + s.role + " 업무 보기");
+    el.innerHTML =
+      '<div class="bubble">' +
+        '<div class="b-head"><span class="b-dot"></span><span class="b-name">' + esc(s.name) + '</span><span class="b-role">' + esc(s.role) + '</span></div>' +
+        '<span class="b-text">' + esc(s.status[0]) + '</span>' +
+      '</div>' +
+      '<span class="dot"></span>' +
+      '<div class="fig">' + FIG[s.id] + '</div>';
+    el.addEventListener("click", function(){ select(s.id); });
     el.addEventListener("keydown", function(e){
-      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); el.click(); }
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); select(s.id); }
     });
     actorsEl.appendChild(el);
   });
 
-  // 좁은 화면에서는 비서실장 말풍선을 하나 띄워 둔다
-  function applyMobileDefault(){
-    if(!mqMobile.matches) return;
-    if(document.querySelector(".actor.active, .actor.peek")) return;
-    var first = document.querySelector('.actor[data-id="spongebob"]');
-    if(first) first.classList.add("peek");
-  }
-  applyMobileDefault();
-  if(mqMobile.addEventListener) mqMobile.addEventListener("change", applyMobileDefault);
+  /* ---------- 전용 데스크 보드 ---------- */
+  var deskboard = document.getElementById("deskboard");
+  STAFF.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dsk";
+    b.dataset.id = s.id;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML =
+      '<span class="dsk-av" style="background:linear-gradient(160deg,' + s.color + ',' + s.color + 'cc)">' + esc(s.name.charAt(0)) + '</span>' +
+      '<span class="dsk-main">' +
+        '<span class="dsk-top"><b class="dsk-nm">' + esc(s.name) + '</b><span class="dsk-no">' + s.deskNo.replace("DESK ", "") + '<i style="background:' + s.stateColor + '"></i></span></span>' +
+        '<span class="dsk-role">' + esc(s.role) + '</span>' +
+        '<span class="dsk-task">' + esc(s.now) + '</span>' +
+      '</span>';
+    b.addEventListener("click", function(){ select(s.id); });
+    deskboard.appendChild(b);
+  });
 
-  // 말풍선 상태 순환
+  /* ---------- 선택 · 상세 카드 ---------- */
+  var dPortrait = document.getElementById("dPortrait");
+  var dName = document.getElementById("dName");
+  var dRole = document.getElementById("dRole");
+  var dState = document.getElementById("dState");
+  var dMeta = document.getElementById("dMeta");
+  var dNow = document.getElementById("dNow");
+  var dTasks = document.getElementById("dTasks");
+
+  function select(id){
+    var s = STAFF.filter(function(x){ return x.id === id; })[0];
+    if(!s) return;
+    officeEl.classList.add("has-active", "picked");
+    Array.prototype.forEach.call(document.querySelectorAll(".actor"), function(el){
+      el.classList.toggle("active", el.dataset.id === id);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".station"), function(el){
+      el.classList.toggle("on", el.dataset.id === id);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".dsk"), function(el){
+      el.setAttribute("aria-pressed", el.dataset.id === id ? "true" : "false");
+    });
+    dPortrait.innerHTML = FIG[s.id];
+    dName.textContent = s.name;
+    dRole.textContent = s.role;
+    dState.style.setProperty("--sc", s.stateColor);
+    dState.innerHTML = '<i></i><span>' + esc(s.state) + '</span>';
+    dMeta.textContent = s.deskNo + " · " + s.deskName;
+    dNow.textContent = s.now;
+    dTasks.innerHTML = s.tasks.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
+  }
+
+  /* 데스크 클릭 */
+  Array.prototype.forEach.call(document.querySelectorAll(".station"), function(el){
+    el.addEventListener("click", function(){ select(el.dataset.id); });
+    el.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); select(el.dataset.id); }
+    });
+  });
+
+  /* ---------- 말풍선 상태 순환 ---------- */
+  var mqMobile = window.matchMedia("(max-width: 640px)");
+  function placeBubbles(){
+    Array.prototype.forEach.call(document.querySelectorAll(".actor"), function(el){
+      var s = STAFF.filter(function(x){ return x.id === el.dataset.id; })[0];
+      if(!s) return;
+      el.classList.toggle("below", mqMobile.matches && s.ay < 45);
+    });
+  }
+  placeBubbles();
+  if(mqMobile.addEventListener) mqMobile.addEventListener("change", placeBubbles);
   var idx = 0;
   setInterval(function(){
     idx++;
-    document.querySelectorAll(".actor").forEach(function(el){
+    Array.prototype.forEach.call(document.querySelectorAll(".actor"), function(el){
       if(el.classList.contains("active")) return;
-      var a = ACTORS.filter(function(x){ return x.id === el.dataset.id; })[0];
-      if(!a || a.status.length < 2) return;
+      var s = STAFF.filter(function(x){ return x.id === el.dataset.id; })[0];
+      if(!s || s.status.length < 2) return;
       var t = el.querySelector(".b-text");
       t.style.opacity = "0";
       setTimeout(function(){
-        t.textContent = a.status[idx % a.status.length];
+        t.textContent = s.status[idx % s.status.length];
         t.style.opacity = "1";
       }, 260);
     });
-  }, 7000);
+  }, 7600);
 
-  // 탭
+  /* ---------- 탭 ---------- */
   var tabs = [document.getElementById("tab-office"), document.getElementById("tab-team")];
   var panels = [document.getElementById("panel-office"), document.getElementById("panel-team")];
   tabs.forEach(function(tb, i){
     tb.addEventListener("click", function(){
-      tabs.forEach(function(t,j){
+      tabs.forEach(function(t, j){
         t.setAttribute("aria-selected", i === j ? "true" : "false");
         panels[j].hidden = (i !== j);
       });
     });
   });
 
-  // 시계 (Asia/Seoul)
+  /* ---------- 시계 (Asia/Seoul) ---------- */
   var clock = document.getElementById("clock");
   function tick(){
     try{
@@ -1064,7 +1476,11 @@
     }catch(e){}
   }
   tick();
-  setInterval(tick, 20000);
+  setInterval(tick, 15000);
+
+  /* 첫 화면: 비서실장 (모바일에서는 탭하기 전까지 말풍선을 띄우지 않는다) */
+  select("spongebob");
+  officeEl.classList.remove("picked");
 })();
 </script>
 </body>
